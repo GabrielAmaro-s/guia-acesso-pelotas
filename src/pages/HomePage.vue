@@ -237,7 +237,7 @@ function stopInstructions() {
         <h2 id="acesso-destaque">Acesso rápido ao portal</h2>
         <p>Quando estiver pronto(a), use um dos botões abaixo para abrir o portal oficial da saúde.</p>
         <div class="quick-actions">
-          <a class="action-button primary" :href="healthPortalUrl" target="_blank" rel="noopener noreferrer">
+          <a class="action-button primary" :href="healthPortalUrl2" target="_blank" rel="noopener noreferrer">
             Acessar Gercon
           </a>
           <a class="action-button secondary" :href="healthPortalUrl" target="_blank" rel="noopener noreferrer">
