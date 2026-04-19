@@ -545,10 +545,11 @@ button {
 
 .footer {
   margin-top: 1.3rem;
-  padding: 1rem;
+  padding: 1rem 1rem 2rem;
   border-radius: 14px;
   background: var(--footer-bg);
   color: var(--footer-text);
+  position: relative;
 }
 
 .footer-grid {
@@ -575,6 +576,19 @@ button {
   padding-top: 0.7rem;
   color: #cde6f8;
   font-size: 0.93em;
+}
+
+.footer-signature {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(214, 234, 248, 0.44);
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
 }
 
 a:focus-visible,
@@ -616,6 +630,10 @@ button:focus-visible {
 .high-contrast .action-button.secondary {
   border-color: #111111;
   color: #111111;
+}
+
+.high-contrast .footer-signature {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 @media (max-width: 1200px) {
@@ -712,5 +730,12 @@ button:focus-visible {
   .contrast-button {
     width: 100%;
     min-width: 0;
+  }
+
+  .footer-signature {
+    position: static;
+    margin-top: 0.65rem;
+    text-align: right;
+    font-size: 0.7rem;
   }
 }

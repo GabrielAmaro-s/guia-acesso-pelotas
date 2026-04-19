@@ -21,5 +21,6 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
     <p class="footer-copy">{{ siteName }} • {{ currentYear }}</p>
+    <p class="footer-signature">Desenvolvido por: Gabriel Amaro</p>
   </footer>
 </template>
