@@ -1,4 +1,5 @@
-const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+const DEFAULT_GA_MEASUREMENT_ID = "G-2VCNP74RF3";
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || DEFAULT_GA_MEASUREMENT_ID;
 
 function isAnalyticsEnabled() {
   return typeof window !== "undefined" && Boolean(GA_MEASUREMENT_ID);
