@@ -16,3 +16,11 @@ VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 5. Valide os eventos em Realtime no Google Analytics.
 
 Se `VITE_GA_MEASUREMENT_ID` nao estiver definido, o tracking fica desativado automaticamente.
+
+## Vercel Analytics
+
+1. Abra o projeto na Vercel.
+2. Em **Analytics**, habilite o Web Analytics para o projeto.
+3. Faça deploy da versão mais recente.
+
+Depois do deploy, a coleta da Vercel inicia automaticamente no ambiente publicado.
