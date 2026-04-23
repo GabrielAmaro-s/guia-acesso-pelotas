@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import GuideTopic from "../components/GuideTopic.vue";
+import { trackAnalyticsEvent } from "../services/analytics";
 
 const healthPortalUrl2 = "https://saude.procempa.com.br/cidadao/#!/";
 const healthPortalUrl = "https://www.pelotas.com.br/saude";
@@ -136,6 +137,38 @@ function stopInstructions() {
   }
   isSpeaking.value = false;
 }
+
+function trackPortalClick(portalName, section) {
+  trackAnalyticsEvent("portal_access_click", {
+    portal_name: portalName,
+    section,
+    page: "home"
+  });
+}
+
+function handleSpeakInstructionsClick() {
+  trackAnalyticsEvent("audio_guide_action", {
+    action: "play",
+    page: "home"
+  });
+  speakInstructions();
+}
+
+function handleStopInstructionsClick() {
+  trackAnalyticsEvent("audio_guide_action", {
+    action: "stop",
+    page: "home"
+  });
+  stopInstructions();
+}
+
+function trackHelpPageClick() {
+  trackAnalyticsEvent("navigation_click", {
+    destination: "ajuda-presencial",
+    page: "home",
+    section: "suporte"
+  });
+}
 </script>
 
 <template>
@@ -153,10 +186,22 @@ function stopInstructions() {
         botões diretos para abrir o portais oficiais de saúde do município.
       </p>
       <div class="banner-actions">
-        <a class="action-button primary" :href="healthPortalUrl2" target="_blank" rel="noopener noreferrer">
+        <a
+          class="action-button primary"
+          :href="healthPortalUrl2"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="trackPortalClick('gercon', 'banner')"
+        >
           Acessar Gercon
         </a>
-        <a class="action-button secondary" :href="healthPortalUrl" target="_blank" rel="noopener noreferrer">
+        <a
+          class="action-button secondary"
+          :href="healthPortalUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="trackPortalClick('portal-saude', 'banner')"
+        >
           Acessar Portal da Saúde
         </a>
       </div>
@@ -182,10 +227,10 @@ function stopInstructions() {
         <p>Se preferir, clique para ouvir os passos deste guia em voz alta.</p>
 
         <div class="audio-buttons">
-          <button type="button" class="audio-play" @click="speakInstructions" :disabled="!speechSupported">
+          <button type="button" class="audio-play" @click="handleSpeakInstructionsClick" :disabled="!speechSupported">
             Ouvir instruções
           </button>
-          <button type="button" class="audio-stop" @click="stopInstructions" :disabled="!isSpeaking">
+          <button type="button" class="audio-stop" @click="handleStopInstructionsClick" :disabled="!isSpeaking">
             Parar áudio
           </button>
         </div>
@@ -237,10 +282,22 @@ function stopInstructions() {
         <h2 id="acesso-destaque">Acesso rápido ao portal</h2>
         <p>Quando estiver pronto(a), use um dos botões abaixo para abrir o portal oficial da saúde.</p>
         <div class="quick-actions">
-          <a class="action-button primary" :href="healthPortalUrl2" target="_blank" rel="noopener noreferrer">
+          <a
+            class="action-button primary"
+            :href="healthPortalUrl2"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click="trackPortalClick('gercon', 'acesso-rapido')"
+          >
             Acessar Gercon
           </a>
-          <a class="action-button secondary" :href="healthPortalUrl" target="_blank" rel="noopener noreferrer">
+          <a
+            class="action-button secondary"
+            :href="healthPortalUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click="trackPortalClick('portal-saude', 'acesso-rapido')"
+          >
             Acessar Portal da Saúde
           </a>
         </div>
@@ -252,7 +309,7 @@ function stopInstructions() {
           Consulte a lista completa de UBSs com endereço, telefone e horário de funcionamento. A página
           abaixo usa os dados do documento oficial enviado.
         </p>
-        <RouterLink class="support-link" to="/ajuda-presencial">
+        <RouterLink class="support-link" to="/ajuda-presencial" @click="trackHelpPageClick">
           Abrir página de Ajuda Presencial
         </RouterLink>
       </section>
