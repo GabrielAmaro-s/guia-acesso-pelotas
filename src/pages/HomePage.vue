@@ -180,7 +180,7 @@ function trackHelpPageClick() {
   >
     <div class="banner-content">
       <p class="banner-kicker">Guia prático, intuitivo e sem complicação</p>
-      <h2 id="banner-titulo">Acesse seus exames com clareza e segurança</h2>
+      <h2 id="banner-titulo">Acesse seus encaminhamentos com clareza e segurança</h2>
       <p>
         Este guia foi pensado para facilitar o uso por usuários do SUS. Você encontra instruções simples e
         botões diretos para abrir o portais oficiais de saúde do município.
