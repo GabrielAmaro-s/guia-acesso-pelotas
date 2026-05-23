@@ -319,7 +319,7 @@ function trackCareGuideClick() {
         </div>
       </section>
 
-      <section id="acesso-rapido" class="content-section callout" aria-labelledby="acesso-destaque">
+      <section id="acesso-rapido" class="content-section callout quick-access-section" aria-labelledby="acesso-destaque">
         <h2 id="acesso-destaque">Acesso rápido ao portal</h2>
         <p>Quando estiver pronto(a), use um dos botões abaixo para abrir o portal oficial da saúde.</p>
         <div class="quick-actions">
@@ -355,27 +355,31 @@ function trackCareGuideClick() {
         </div>
       </section>
 
-      <section id="quando-procurar" class="content-section support" aria-labelledby="quando-procurar-titulo">
-        <h2 id="quando-procurar-titulo">Não sabe onde buscar atendimento?</h2>
-        <p>
-          Entenda quando procurar uma UBS, uma UPA ou o Pronto Socorro. A página explica os tipos de
-          atendimento, exemplos de situações e quando acionar o SAMU 192.
-        </p>
-        <RouterLink class="support-link" to="/quando-procurar" @click="trackCareGuideClick">
-          Ver quando procurar UBS, UPA ou Pronto Socorro
-        </RouterLink>
-      </section>
+      <div class="resource-grid">
+        <section id="quando-procurar" class="content-section support resource-section" aria-labelledby="quando-procurar-titulo">
+          <p class="resource-kicker">Orientação de atendimento</p>
+          <h2 id="quando-procurar-titulo">Não sabe onde buscar atendimento?</h2>
+          <p>
+            Entenda quando procurar uma UBS, uma UPA ou o Pronto Socorro. A página explica os tipos de
+            atendimento, exemplos de situações e quando acionar o SAMU 192.
+          </p>
+          <RouterLink class="support-link" to="/quando-procurar" @click="trackCareGuideClick">
+            Ver UBS, UPA ou Pronto Socorro
+          </RouterLink>
+        </section>
 
-      <section id="suporte" class="content-section support" aria-labelledby="ajuda-titulo">
-        <h2 id="ajuda-titulo">Precisa de ajuda presencial?</h2>
-        <p>
-          Consulte a lista completa de UBSs com endereço, telefone e horário de funcionamento. A página
-          abaixo usa os dados do documento oficial enviado.
-        </p>
-        <RouterLink class="support-link" to="/ajuda-presencial" @click="trackHelpPageClick">
-          Abrir página de Ajuda Presencial
-        </RouterLink>
-      </section>
+        <section id="suporte" class="content-section support resource-section" aria-labelledby="ajuda-titulo">
+          <p class="resource-kicker">Unidades próximas</p>
+          <h2 id="ajuda-titulo">Precisa de ajuda presencial?</h2>
+          <p>
+            Consulte a lista completa de UBSs com endereço, telefone e horário de funcionamento. A página
+            abaixo usa os dados do documento oficial enviado.
+          </p>
+          <RouterLink class="support-link" to="/ajuda-presencial" @click="trackHelpPageClick">
+            Abrir Ajuda Presencial
+          </RouterLink>
+        </section>
+      </div>
     </main>
   </div>
 </template>
