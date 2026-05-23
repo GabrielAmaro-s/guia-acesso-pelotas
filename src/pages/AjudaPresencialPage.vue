@@ -1,7 +1,37 @@
 <script setup>
+import { computed, ref } from "vue";
 import ubsData from "../data/ubsData.json";
 
 const unidades = [...ubsData].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+const searchQuery = ref("");
+
+const filteredUnidades = computed(() => {
+  const query = normalizeSearchText(searchQuery.value);
+
+  if (!query) {
+    return unidades;
+  }
+
+  return unidades.filter((unidade) => {
+    const searchableText = [
+      unidade.name,
+      unidade.address,
+      unidade.phone,
+      ...(unidade.hours || []),
+      ...(unidade.turnos || [])
+    ].join(" ");
+
+    return normalizeSearchText(searchableText).includes(query);
+  });
+});
+
+function normalizeSearchText(value) {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 function formattedPhone(phone) {
   const digits = phone.replace(/\D/g, "");
@@ -19,6 +49,16 @@ function formattedPhone(phone) {
   }
   return phone;
 }
+
+function phoneHref(phone) {
+  const digits = phone.replace(/\D/g, "");
+
+  if (!digits) {
+    return "";
+  }
+
+  return `tel:${digits}`;
+}
 </script>
 
 <template>
@@ -33,12 +73,42 @@ function formattedPhone(phone) {
       <RouterLink class="support-link" to="/">Voltar para o guia inicial</RouterLink>
     </section>
 
+    <section class="ubs-search-section" aria-labelledby="ubs-busca-titulo">
+      <div>
+        <h3 id="ubs-busca-titulo">Buscar UBS</h3>
+        <p>Pesquise por nome, endereço, telefone, horário ou tipo de atendimento.</p>
+      </div>
+
+      <label class="search-field">
+        <span>Busca</span>
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="Ex.: Areal, farmácia, 3278..."
+          autocomplete="off"
+        />
+      </label>
+
+      <p class="search-count" aria-live="polite">
+        {{ filteredUnidades.length }} de {{ unidades.length }} UBSs encontradas
+      </p>
+    </section>
+
     <section class="ubs-grid-section" aria-label="Lista de UBSs">
-      <article v-for="unidade in unidades" :key="`${unidade.name}-${unidade.phone}`" class="ubs-card">
+      <p v-if="!filteredUnidades.length" class="empty-results">
+        Nenhuma UBS encontrada para essa busca.
+      </p>
+
+      <article v-for="unidade in filteredUnidades" :key="`${unidade.name}-${unidade.phone}`" class="ubs-card">
         <h3>{{ unidade.name }}</h3>
 
         <p><strong>Endereço:</strong> {{ unidade.address }}</p>
-        <p><strong>Telefone:</strong> {{ formattedPhone(unidade.phone) }}</p>
+        <p>
+          <strong>Telefone:</strong>
+          <a class="phone-link" :href="phoneHref(unidade.phone)">
+            {{ formattedPhone(unidade.phone) }}
+          </a>
+        </p>
 
         <div v-if="unidade.hours?.length">
           <p class="card-subtitle"><strong>Horário:</strong></p>

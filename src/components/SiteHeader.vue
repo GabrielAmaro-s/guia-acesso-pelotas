@@ -18,6 +18,7 @@ const logoSrc = "/images/logo-site.png";
 
     <nav class="top-nav" aria-label="Navegação principal">
       <RouterLink to="/">Início</RouterLink>
+      <RouterLink to="/quando-procurar">Quando procurar</RouterLink>
       <RouterLink to="/ajuda-presencial">Ajuda presencial</RouterLink>
     </nav>
   </header>

@@ -361,7 +361,9 @@ button {
 }
 
 .video-section video {
-  width: 70%;
+  display: block;
+  width: min(100%, 820px);
+  aspect-ratio: 16 / 9;
   margin-top: 0.65rem;
   border-radius: 12px;
   border: 1px solid #bed8e8;
@@ -376,7 +378,7 @@ button {
 
 .topics-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 0.8rem;
   margin-top: 0.7rem;
 }
@@ -446,6 +448,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   min-height: 48px;
   padding: 0.72rem 1.2rem;
   border-radius: 12px;
@@ -478,6 +481,25 @@ button {
   background: #ffffff;
 }
 
+.button-icon {
+  width: 1.65em;
+  height: 1.65em;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.action-button.whatsapp {
+  background: rgba(255, 255, 255, 0.94);
+  color: #164361;
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: none;
+}
+
+.action-button.whatsapp:hover,
+.action-button.whatsapp:focus-visible {
+  background: #ffffff;
+}
+
 .help-page {
   margin-top: 1rem;
 }
@@ -506,11 +528,73 @@ button {
   max-width: 90ch;
 }
 
+.ubs-search-section {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 420px) auto;
+  align-items: end;
+  gap: 1rem;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.06);
+}
+
+.ubs-search-section h3 {
+  font-size: 1.05em;
+}
+
+.ubs-search-section p {
+  color: var(--muted);
+}
+
+.search-field {
+  display: grid;
+  gap: 0.35rem;
+  color: #24465d;
+  font-weight: 700;
+}
+
+.search-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.62rem 0.8rem;
+  border: 1px solid #b9d3e5;
+  border-radius: 10px;
+  color: var(--text);
+  background: #f8fcff;
+  font: inherit;
+}
+
+.search-field input:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: 2px;
+}
+
+.search-count {
+  margin: 0;
+  color: #24465d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .ubs-grid-section {
   margin-top: 1rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
+}
+
+.empty-results {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .ubs-card {
@@ -528,6 +612,185 @@ button {
 
 .ubs-card p {
   color: #355a72;
+}
+
+.phone-link {
+  color: #005985;
+  font-weight: 700;
+}
+
+.phone-link:hover,
+.phone-link:focus-visible {
+  color: #003f63;
+}
+
+.care-page {
+  margin-top: 1rem;
+}
+
+.care-header {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.care-header h2 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.care-header p {
+  color: var(--muted);
+  max-width: 92ch;
+}
+
+.care-audio {
+  margin-top: 1rem;
+}
+
+.care-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.care-summary article {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.06);
+}
+
+.care-summary strong,
+.care-summary span {
+  display: block;
+}
+
+.care-summary strong {
+  color: #0f4466;
+  font-family: "Manrope", "Trebuchet MS", sans-serif;
+}
+
+.care-summary span {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.care-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.08);
+}
+
+.care-badge {
+  display: inline-flex;
+  margin: 0 0 0.45rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: #e7f6ff;
+  color: #0d557c;
+  font-weight: 700;
+  font-size: 0.82em;
+}
+
+.care-card h3 {
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  color: #0f4466;
+}
+
+.care-subtitle {
+  margin-top: 0.15rem;
+  color: #31566f;
+  font-weight: 700;
+}
+
+.care-description,
+.care-note {
+  color: var(--muted);
+}
+
+.care-list-block h4 {
+  margin: 0;
+  color: #173d56;
+  font-family: "Manrope", "Trebuchet MS", sans-serif;
+  font-size: 1em;
+}
+
+.care-list-block ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.care-list-block li + li {
+  margin-top: 0.35rem;
+}
+
+.care-note {
+  margin-top: auto;
+  padding: 0.6rem 0.7rem;
+  border-left: 3px solid #83c66d;
+  border-radius: 6px;
+  background: #f8fff4;
+}
+
+.manchester-section,
+.care-reminder {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.manchester-section > div > p,
+.care-reminder p {
+  color: var(--muted);
+  max-width: 92ch;
+}
+
+.manchester-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+}
+
+.manchester-card {
+  padding: 0.85rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 10px;
+  background: #f8fcff;
+}
+
+.manchester-card strong,
+.manchester-card span {
+  display: block;
+}
+
+.manchester-card strong {
+  color: #0f4466;
+}
+
+.manchester-card span {
+  color: #173d56;
+  font-weight: 700;
+}
+
+.manchester-card p {
+  color: var(--muted);
 }
 
 .ubs-card ul {
@@ -632,6 +895,19 @@ button:focus-visible {
   color: #111111;
 }
 
+.high-contrast .action-button.whatsapp {
+  background: #ffffff;
+  border-color: #111111;
+  color: #111111;
+  box-shadow: none;
+}
+
+.high-contrast .action-button.whatsapp:hover,
+.high-contrast .action-button.whatsapp:focus-visible {
+  background: #f2f2f2;
+  border-color: #111111;
+}
+
 .high-contrast .footer-signature {
   color: rgba(255, 255, 255, 0.5);
 }
@@ -688,6 +964,21 @@ button:focus-visible {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .care-summary,
+  .care-grid,
+  .manchester-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ubs-search-section {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .search-count {
+    white-space: normal;
   }
 }
 

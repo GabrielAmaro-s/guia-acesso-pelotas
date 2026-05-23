@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import AjudaPresencialPage from "./pages/AjudaPresencialPage.vue";
 import HomePage from "./pages/HomePage.vue";
+import QuandoProcurarPage from "./pages/QuandoProcurarPage.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -14,6 +15,11 @@ const router = createRouter({
       path: "/ajuda-presencial",
       name: "ajuda-presencial",
       component: AjudaPresencialPage
+    },
+    {
+      path: "/quando-procurar",
+      name: "quando-procurar",
+      component: QuandoProcurarPage
     }
   ]
 });

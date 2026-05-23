@@ -5,7 +5,10 @@ import { trackAnalyticsEvent } from "../services/analytics";
 
 const healthPortalUrl2 = "https://saude.procempa.com.br/cidadao/#!/";
 const healthPortalUrl = "https://www.pelotas.com.br/saude";
+const ombudsmanWhatsAppUrl =
+  "https://wa.me/5553991126094?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Ouvidoria%20do%20SUS%20Pelotas.";
 const bannerSrc = "/images/banner-pelotas.png";
+const whatsAppLogoSrc = "/images/logo-whatsapp.png";
 const videoSrc = "/videos/guia-portal-ubs.mp4";
 const captionsSrc = "/videos/guia-portal-ubs.vtt";
 
@@ -20,22 +23,23 @@ const sectionNavItems = [
   { id: "video", label: "Vídeo explicativo" },
   { id: "passos", label: "Passo a passo" },
   { id: "acesso-rapido", label: "Acesso ao portal" },
+  { id: "quando-procurar", label: "Quando procurar" },
   { id: "suporte", label: "Ajuda presencial" }
 ];
 
 const topics = [
   {
-    title: "1) Ver encaminhamentos de exames",
-    description: "Use este caminho para visualizar o encaminhamento de exames.",
+    title: "• Ver encaminhamentos no Gercon",
+    description: "Use este caminho para visualizar seus encaminhamentos.",
     steps: [
       "Clique em Acessar Gercon.",
-      "No portal, procure a área de exames.",
-      "Selecione o exame desejado e confira o andamento do seu encaminhamento."
+      "Tenha em mãos o Cartão do Sus e o código de acesso.",
+      "Confira o andamento do seu encaminhamento."
     ],
-    hint: "Tenha CPF, Cartão do SUS e data de nascimento em mãos para agilizar."
+    hint: "Tenha Cartão do SUS e código de acesso em mãos para agilizar."
   },
   {
-    title: "2) Portal da Saúde de Pelotas",
+    title: "• Portal da Saúde de Pelotas",
     description: "Consulte horários e locais de Farmácias Municipais, pesquisas de medicamentos",
     steps: [
       "Clique em Acessar Portal da Saúde.",
@@ -46,12 +50,22 @@ const topics = [
     hint: "Se tiver dúvidas, peça confirmação na sua UBS."
   },
   {
-    title: "3) Repetir o processo quando precisar",
+    title: "• Falar com a Ouvidoria SUS pelo WhatsApp",
+    description: "Use este contato para registrar reclamações, sugestões ou dúvidas sobre o SUS em Pelotas.",
+    steps: [
+      "Clique em Ouvidoria SUS WhatsApp.",
+      "O WhatsApp abrirá uma conversa com o número (53) 99112-6094.",
+      "Envie sua mensagem de segunda a sexta-feira, das 8h às 14h."
+    ],
+    hint: "Tenha CPF, Cartão SUS e dados do atendimento em mãos para facilitar o registro."
+  },
+  {
+    title: "• Repetir o processo quando precisar",
     description: "Este guia pode ser consultado sempre que necessário.",
     steps: [
       "Volte para esta página quando quiser.",
       "Assista ao vídeo novamente ou use o botão de áudio.",
-      "Use os botões de acesso para abrir o portal oficial."
+      "Use os botões de acesso para abrir os portais oficiais ou o WhatsApp da Ouvidoria."
     ],
     hint: "Compartilhe este guia com familiares e cuidadores."
   }
@@ -146,6 +160,14 @@ function trackPortalClick(portalName, section) {
   });
 }
 
+function trackOmbudsmanClick(section) {
+  trackAnalyticsEvent("ombudsman_whatsapp_click", {
+    channel: "whatsapp",
+    section,
+    page: "home"
+  });
+}
+
 function handleSpeakInstructionsClick() {
   trackAnalyticsEvent("audio_guide_action", {
     action: "play",
@@ -167,6 +189,14 @@ function trackHelpPageClick() {
     destination: "ajuda-presencial",
     page: "home",
     section: "suporte"
+  });
+}
+
+function trackCareGuideClick() {
+  trackAnalyticsEvent("navigation_click", {
+    destination: "quando-procurar",
+    page: "home",
+    section: "quando-procurar"
   });
 }
 </script>
@@ -203,6 +233,17 @@ function trackHelpPageClick() {
           @click="trackPortalClick('portal-saude', 'banner')"
         >
           Acessar Portal da Saúde
+        </a>
+        <a
+          class="action-button whatsapp"
+          :href="ombudsmanWhatsAppUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar com a Ouvidoria do SUS Pelotas pelo WhatsApp"
+          @click="trackOmbudsmanClick('banner')"
+        >
+          <img class="button-icon" :src="whatsAppLogoSrc" alt="" aria-hidden="true" />
+          Ouvidoria SUS WhatsApp
         </a>
       </div>
     </div>
@@ -300,7 +341,29 @@ function trackHelpPageClick() {
           >
             Acessar Portal da Saúde
           </a>
+          <a
+            class="action-button whatsapp"
+            :href="ombudsmanWhatsAppUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Falar com a Ouvidoria do SUS Pelotas pelo WhatsApp"
+            @click="trackOmbudsmanClick('acesso-rapido')"
+          >
+            <img class="button-icon" :src="whatsAppLogoSrc" alt="" aria-hidden="true" />
+            Ouvidoria SUS WhatsApp
+          </a>
         </div>
+      </section>
+
+      <section id="quando-procurar" class="content-section support" aria-labelledby="quando-procurar-titulo">
+        <h2 id="quando-procurar-titulo">Não sabe onde buscar atendimento?</h2>
+        <p>
+          Entenda quando procurar uma UBS, uma UPA ou o Pronto Socorro. A página explica os tipos de
+          atendimento, exemplos de situações e quando acionar o SAMU 192.
+        </p>
+        <RouterLink class="support-link" to="/quando-procurar" @click="trackCareGuideClick">
+          Ver quando procurar UBS, UPA ou Pronto Socorro
+        </RouterLink>
       </section>
 
       <section id="suporte" class="content-section support" aria-labelledby="ajuda-titulo">
