@@ -1,0 +1,16 @@
+endereco_pesquisado,bairro_ou_referencia,distrito,resultado_esperado,resultado_do_sistema,situacao,observacao
+"Rua General Osório, 500",Centro,Centro Porto,Osório,Osório,Aprovado,"Geocodificado como: 500, Rua General Osório, Centro, Sede, Pelotas, Rio Grande do Sul, Região Sul, 96010-000, Brasil"
+"Av. Pery Ribas, 523",Arco Íris,Três Vendas 2,Arco Íris,Arco Íris,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+"Rua Apolinário de Porto Alegre, 290",Areal,Areal,Areal I - UCPel,Areal I - UCPel,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+"Av. Itália, 350",Bom Jesus,Areal,Bom Jesus,Bom Jesus,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+96080470,CEP sem hífen,Areal,Bom Jesus,Bom Jesus,Aprovado,"Geocodificado como: 96080-470 - Rua Doutor Benjamin Gastal, Areal, Pelotas, RS"
+96080-470,CEP com hífen,Areal,Bom Jesus,Bom Jesus,Aprovado,"Geocodificado como: 96080-470 - Rua Doutor Benjamin Gastal, Areal, Pelotas, RS"
+96010000,CEP geral do Centro,,Erro na geocodificação,Erro na geocodificação,Aprovado,"Não conseguimos confirmar esse endereço com segurança. Confira se o CEP, a rua, o número e o bairro estão corretos."
+"Rua Félix Xavier da Cunha, 910",Centro,,Erro na geocodificação,Erro na geocodificação,Aprovado,"Não conseguimos confirmar esse endereço com segurança. Confira se o CEP, a rua, o número e o bairro estão corretos."
+Rua Doutor Benjamin Gastal,Areal,Areal,Bom Jesus,Bom Jesus,Aprovado,"Geocodificado como: Rua Doutor Benjamin Gastal, Areal, Sede, Pelotas, Rio Grande do Sul, Região Sul, 96077-210, Brasil"
+"Rua Guararapes, 50",Areal,Areal,CSU Areal - UFPel,CSU Areal - UFPel,Aprovado,"Geocodificado como: Rua Guararapes, Areal, Sede, Pelotas, Rio Grande do Sul, Região Sul, 96077-110, Brasil"
+"Rua Baldomero Trápaga, 480",Fátima,Centro Porto,Fátima - UCPel,Fátima - UCPel,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+"Av. Pinheiro Machado, 168",Fragata,Fragata 1,PAM - Fragata,PAM - Fragata,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+"Rua São Borja, 683",Laranjal,Praias,Laranjal,Laranjal,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.
+"Rua São Miguel, 5",Três Vendas,Três Vendas 1,Santa Terezinha,Santa Terezinha,Aprovado,"Geocodificado como: Rua São Miguel, Santa Terezinha, Três Vendas, Sede, Pelotas, Rio Grande do Sul, Região Sul, 96065-470, Brasil"
+"Rua Epitácio Pessoa, 1291",Fragata,Fragata 1,Virgílio Costa,Virgílio Costa,Aprovado,Correspondência exata encontrada na base local antes da geocodificação.

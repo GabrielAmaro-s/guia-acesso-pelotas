@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:territories": "node scripts/build-ubs-territories.mjs",
+    "sync:territories": "node scripts/sync-ubs-territories.mjs",
+    "validate:ubs-addresses": "node scripts/validate-ubs-addresses.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

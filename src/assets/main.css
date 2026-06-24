@@ -531,12 +531,16 @@ button {
 .action-button.secondary {
   background: rgba(255, 255, 255, 0.94);
   color: #164361;
-  border-color: rgba(255, 255, 255, 0.72);
+  border-color: #9fc8df;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.08);
 }
 
 .action-button.secondary:hover,
 .action-button.secondary:focus-visible {
   background: #ffffff;
+  border-color: #005985;
+  box-shadow: 0 10px 22px rgba(16, 58, 88, 0.13);
+  transform: translateY(-1px);
 }
 
 .button-icon {
@@ -549,13 +553,16 @@ button {
 .action-button.whatsapp {
   background: rgba(255, 255, 255, 0.94);
   color: #164361;
-  border-color: rgba(255, 255, 255, 0.72);
-  box-shadow: none;
+  border-color: #9fc8df;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.08);
 }
 
 .action-button.whatsapp:hover,
 .action-button.whatsapp:focus-visible {
   background: #ffffff;
+  border-color: #168f3f;
+  box-shadow: 0 10px 22px rgba(16, 58, 88, 0.13);
+  transform: translateY(-1px);
 }
 
 .help-page {
@@ -586,6 +593,233 @@ button {
   max-width: 90ch;
 }
 
+.territory-search-section {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #b9d3e5;
+  border-radius: 12px;
+  background: #f8fcff;
+  display: grid;
+  gap: 0.85rem;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.06);
+}
+
+.territory-search-section h3 {
+  margin-top: 0.2rem;
+  font-size: 1.15em;
+  color: #0f4466;
+}
+
+.territory-search-section p {
+  color: var(--muted);
+}
+
+.territory-form {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  align-items: end;
+  gap: 0.8rem;
+}
+
+.territory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.territory-button,
+.territory-clear-button {
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.territory-button {
+  border: 1px solid #005985;
+  background: #005985;
+  color: #ffffff;
+  box-shadow: 0 8px 16px rgba(0, 89, 133, 0.22);
+}
+
+.territory-button:hover {
+  background: #003f63;
+  transform: translateY(-1px);
+}
+
+.territory-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
+.territory-clear-button {
+  border: 1px solid #b9d3e5;
+  background: #ffffff;
+  color: #24465d;
+}
+
+.territory-clear-button:hover {
+  border-color: #7daecd;
+  background: #f8fcff;
+}
+
+.territory-clear-button:focus-visible,
+.territory-button:focus-visible,
+.official-map-link:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: 2px;
+}
+
+.territory-message,
+.territory-result {
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 10px;
+}
+
+.territory-message.error {
+  border: 1px solid #e0a7a7;
+  background: #fff8f8;
+  color: #8a2525;
+  font-weight: 700;
+}
+
+.territory-result {
+  border: 1px solid #b9d3e5;
+  background: #ffffff;
+}
+
+.territory-result.review {
+  border-color: #e7cf7d;
+  background: #fffbed;
+}
+
+.territory-result h3 {
+  margin-top: 0.2rem;
+}
+
+.result-label {
+  margin: 0;
+  color: #1d668e;
+  font-size: 0.86em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.territory-note {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.territory-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.territory-secondary-action {
+  min-height: 42px;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid #9fc8df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #164361;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.territory-secondary-action:hover,
+.territory-secondary-action:focus-visible {
+  border-color: #005985;
+  background: #f8fcff;
+}
+
+.territory-secondary-action:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: 2px;
+}
+
+.official-map-link {
+  color: #005985;
+  font-weight: 800;
+  justify-self: start;
+}
+
+.ubs-list-panel {
+  margin-top: 1rem;
+  padding: 0.95rem;
+  border: 1px solid #d4e3ee;
+  border-radius: 12px;
+  background: #ffffff;
+  display: grid;
+  gap: 0.9rem;
+  box-shadow: 0 8px 18px rgba(16, 58, 88, 0.06);
+}
+
+.ubs-list-panel.expanded {
+  gap: 1rem;
+}
+
+.ubs-list-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.ubs-list-header h3 {
+  margin-top: 0.2rem;
+  color: #0f4466;
+  font-size: 1.15em;
+}
+
+.ubs-list-header p {
+  color: var(--muted);
+}
+
+.ubs-list-toggle {
+  min-height: 46px;
+  padding: 0.7rem 1rem;
+  border: 1px solid #005985;
+  border-radius: 10px;
+  background: #005985;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ubs-list-toggle:hover,
+.ubs-list-toggle:focus-visible {
+  background: #003f63;
+}
+
+.ubs-list-toggle:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: 2px;
+}
+
+.ubs-list-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.ubs-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(260px, 1fr) auto;
+  align-items: end;
+  gap: 0.85rem;
+}
+
 .ubs-search-section {
   margin-top: 1rem;
   padding: 0.9rem;
@@ -614,7 +848,8 @@ button {
   font-weight: 700;
 }
 
-.search-field input {
+.search-field input,
+.search-field select {
   width: 100%;
   min-height: 46px;
   padding: 0.62rem 0.8rem;
@@ -625,7 +860,8 @@ button {
   font: inherit;
 }
 
-.search-field input:focus-visible {
+.search-field input:focus-visible,
+.search-field select:focus-visible {
   outline: 3px solid #f5b700;
   outline-offset: 2px;
 }
@@ -666,6 +902,29 @@ button {
 .ubs-card h3 {
   font-size: 1.05em;
   color: #0f4466;
+}
+
+.district-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.65rem;
+}
+
+.district-chip {
+  padding: 0.22rem 0.5rem;
+  border: 1px solid #c1d7e8;
+  border-radius: 999px;
+  background: #edf7ff;
+  color: #24465d;
+  font-size: 0.84em;
+  font-weight: 800;
+}
+
+.district-chip.muted {
+  border-color: #d8dde2;
+  background: #f4f6f8;
+  color: #66727a;
 }
 
 .ubs-card p {
@@ -1039,6 +1298,15 @@ button:focus-visible {
     align-items: stretch;
   }
 
+  .ubs-list-header,
+  .ubs-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .territory-form {
+    grid-template-columns: 1fr;
+  }
+
   .search-count {
     white-space: normal;
   }
@@ -1076,6 +1344,14 @@ button:focus-visible {
 
   .resource-section .support-link {
     align-self: stretch;
+  }
+
+  .territory-actions,
+  .territory-actions .support-link,
+  .ubs-list-toggle,
+  .territory-secondary-action,
+  .territory-clear-button {
+    width: 100%;
   }
 
   .topics-grid,

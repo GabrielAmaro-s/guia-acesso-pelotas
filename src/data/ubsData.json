@@ -1,564 +1,560 @@
 [
   {
-    "name": "Arco Íris",
-    "address": "Av. Pery Ribas, 523",
-    "phone": "3277 6203",
+    "name": "Cohab Lindóia",
+    "address": "Rua Ernani Osmar Blass, nº 344 Três Vendas",
+    "cep": "96065-770",
+    "phone": "53 3199 0812",
     "hours": [
-      "8h às 12h",
-      "13h às 17h"
+      "7h30 às 12h",
+      "13h às 17h UBAI 18h às 00h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Areal I -UCPel",
-    "address": "Rua: Apolinário de Porto Alegre, 290",
-    "phone": "3278 3531",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Areal Fundos - UFPel",
-    "address": "Av. Domingos José de Almeida, 4265",
-    "phone": "32279949",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Barro Duro",
-    "address": "Praça Aratiba, 12",
-    "phone": "3226 9979",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Bom Jesus",
-    "address": "Av. Itália, 350",
-    "phone": "3228 9364",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "CAIC Pestano- UCPEL",
-    "address": "Av. Leopoldo Brod, 3220",
-    "phone": "3273 6603",
-    "hours": [
-      "8h às 12",
-      "13h30 às 17h30"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Cascata",
-    "address": "5º Distrito",
-    "phone": "3277 5108",
-    "hours": [
-      "8h às 16h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Cerrito Alegre",
-    "address": "3º Distrito",
-    "phone": "3277 7054",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Cohab Guabiroba",
-    "address": "Rua: Arnaldo da Silva Ferreira, 352",
-    "phone": "3278 9733",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "UBAI Lindóia",
-    "address": "Av. Ernani Osmar Blaas, 344",
-    "phone": "3283 1414",
-    "hours": [
-      "8h às 12h",
-      "13h às 22h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA",
-      "N – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Cohab Pestano",
-    "address": "Av. Leopoldo Brod, 2297",
-    "phone": "3283 1841",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Colônia Maciel",
-    "address": "8º Distrito",
-    "phone": "3224 6053",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Colônia Osório",
-    "address": "4º Distrito",
-    "phone": "3277 4172",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Colônia Triunfo",
-    "address": "8º Distrito",
-    "phone": "3277 9720",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Corrientes",
-    "address": "Br 116",
-    "phone": "3274 66 05",
-    "hours": [
-      "8h às 14h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Cordeiro de Farias",
-    "address": "5º Distrito",
-    "phone": "3224 7309",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "CSU Cruzeiro",
-    "address": "Rua: Barão de Itamaracá, 690",
-    "phone": "3279 2609",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "CSU Areal - UFPel",
-    "address": "Rua: Guararapes, 50 a",
-    "phone": "3228 3488",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Dom Pedro I",
-    "address": "Rua: Ulisses Batinga, 749",
-    "phone": "3271 3383",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Dunas",
-    "address": "Av.: 1 S/Nº",
-    "phone": "3228 4666",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Fátima - UCPel",
-    "address": "Rua: Baldomero Trápaga, 480",
-    "phone": "3222 4028",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Fraget",
-    "address": "Rua: 3 n.º 81 - Vila Real",
-    "phone": "3221 3500",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h",
-      "17h às 22h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T/N – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Getúlio Vargas",
-    "address": "Rua: 7 n.º184",
-    "phone": "3283 3768",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Grupelli",
-    "address": "7º Distrito",
-    "phone": "3224 5011",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
   },
   {
     "name": "Jardim de Allah",
-    "address": "Av. Fernando Osório, 7430",
-    "phone": "3283 3769",
+    "address": "Av. Fernando Osório 7430/ Rua Dois Jardim de Ala, nº 1 Três Vendas",
+    "cep": "96070-850 / 96070-610",
+    "phone": "53 3199 0859",
     "hours": [
-      "8h às 10h",
-      "10h às 14h"
-    ],
-    "turnos": [
-      "SÍNDROMES GRIPAIS",
-      "ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Laranjal",
-    "address": "Rua: São Borja, 683",
-    "phone": "3226 4488",
-    "hours": [
-      "8h às 12h",
+      "7h30 às 12h",
       "13h às 17h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
   },
   {
-    "name": "Monte Bonito",
-    "address": "9º Distrito",
-    "phone": "3277 3273",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Obelisco",
-    "address": "Rua: Francisco Ribeiro Silva, 505",
-    "phone": "3282 2477",
+    "name": "Py Crespo",
+    "address": "Rua Marquês de Olinda, nº 1291 Py Crespo",
+    "cep": "96065-360",
+    "phone": "53 3199 0736",
     "hours": [
       "8h às 12h",
-      "13h às 17h"
+      "13h às 20h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "PAM - Fragata",
-    "address": "Av. Pinheiro Machado, 168",
-    "phone": "3221 0362",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Pedreiras",
-    "address": "9º Distrito",
-    "phone": "3277 3272",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Puericultura",
-    "address": "Rua: João Pessoa, 240",
-    "phone": "3222 3669",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Py Crespo – UCPel",
-    "address": "Rua: Marques de Olinda, 1291",
-    "phone": "32230823",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Sanga Funda",
-    "address": "Rua: Ildefonso Simões Lopes, 5225",
-    "phone": "3274 3266",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "SANSCA",
-    "address": "Rua: Dr. Amarante, 919",
-    "phone": "3222 7980",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Salgado Filho",
-    "address": "Av. Salgado Filho, 912",
-    "phone": "3283 6202",
-    "hours": [
-      "8h às 12h",
-      "13h às 19h30"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Santa Silvana",
-    "address": "6º Distrito",
-    "phone": "3277 8043",
-    "hours": [
-      "8h às 12h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
   },
   {
     "name": "Santa Terezinha",
-    "address": "Rua São Miguel,05",
-    "phone": "32837509",
+    "address": "Rua São Miguel, nº 5 Santa Teresinha",
+    "cep": "96065-540",
+    "phone": "53 3199 0523",
+    "hours": [
+      "7h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Sitio Floresta",
+    "address": "Rua Ignácio Teixeira Machado,299 - Ao lado BR 116",
+    "cep": "96070-135",
+    "phone": "53 3278 9188",
+    "hours": [
+      "7h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "União de Bairros",
+    "address": "Rua Oito, S/N - Lotm. Jardim do Prado Três Vendas",
+    "cep": "96070-764",
+    "phone": "53 3199 0668",
     "hours": [
       "8h às 12h",
       "13h às 17h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Simões Lopes",
-    "address": "Av. Viscondessa da Graça, 107",
-    "phone": "3225 8008",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Sítio Floresta",
-    "address": "Rua Ignácio Teixeira Machado, 299",
-    "phone": "3278 9188",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "União de Bairros - UCPEL",
-    "address": "RUA 1, S/N loteamento dos municipários",
-    "phone": "32781089",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Vila Municipal - UFPel",
-    "address": "Rua: Luciano Gaileti, 600",
-    "phone": "32837626",
-    "hours": [
-      "8h às 12h",
-      "13h às 17h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
-  },
-  {
-    "name": "Vila Nova",
-    "address": "7º Distrito",
-    "phone": "3224 7275",
-    "hours": [
-      "8h às 15h"
-    ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
   },
   {
     "name": "Vila Princesa",
-    "address": "Rua: 4 n.º 3205",
-    "phone": "3278 1564",
+    "address": "Rua Quatro, nº 3205 Três Vendas",
+    "cep": "96072-014",
+    "phone": "53 3278 1564",
     "hours": [
       "8h às 12h",
       "13h às 17h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
+  },
+  {
+    "name": "Loteamento Osório",
+    "address": "Rua Quatro Loteamento Osorio nº14 Barão de Mauá 229",
+    "cep": "96010-056 / 96010-010",
+    "phone": "53 3199 0806",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Balsa",
+    "address": "Rua João Thomaz Munhoz,nº 270 Balsa",
+    "cep": "96075-680",
+    "phone": "53 3199 0623",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "CSU Cruzeiro",
+    "address": "Rua Barão de Itamaracá, nº 690 Cruzeiro",
+    "cep": "96075-040",
+    "phone": "53 3199 0547",
+    "hours": [
+      "07h00 às 18h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Fátima",
+    "address": "Rua Baldomero Trápaga, nº 480 Fátima",
+    "cep": "96075-540",
+    "phone": "53 3199 0845",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Navegantes",
+    "address": "Rua Darci Vargas, nº 212 Navegantes",
+    "cep": "96076-050",
+    "phone": "53 3199 0742",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h UBAI 18h às 00h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Porto",
+    "address": "Rua João Pessoa, nº 220 Centro",
+    "cep": "96010-470",
+    "phone": "53 3199 0830",
+    "hours": [
+      "8h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "SANSCA",
+    "address": "Rua Dr. Amarante, nº 919 Centro",
+    "cep": "96020-720",
+    "phone": "53 3199 0517",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Areal leste (GREVE)",
+    "address": "Av. Domingos de Almeida ,4265 Areal",
+    "cep": "96085-470",
+    "phone": "53 3284 4336",
+    "hours": [
+      "7h às 19h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Areal I",
+    "address": "Rua Apolinário Porto Alegre, 290 Areal",
+    "cep": "96080-010",
+    "phone": "",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Bom Jesus",
+    "address": "Av. Itália, nº 350 Jardim Europa - Areal",
+    "cep": "96080-590",
+    "phone": "53 3199 0803",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h",
+      "17h às 21h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "CSU Areal (GREVE)",
+    "address": "Rua Guararapes, nº 50 A Areal",
+    "cep": "96077-110",
+    "phone": "53 3284 4334",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Dunas",
+    "address": "Av. Ulysses Silveira Guimarães,nº1988 Dunas",
+    "cep": "96081-150",
+    "phone": "53 3228 4666",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Leocádia",
+    "address": "Rua David Canabarro,nº 890 Areal",
+    "cep": "96080-050",
+    "phone": "53 3282 2476",
+    "hours": [
+      "8h00às 12h00",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Obelisco",
+    "address": "Rua Francisco R. Da Silva, 435 Obelisco",
+    "cep": "96085-530",
+    "phone": "53 3282 2477",
+    "hours": [
+      "07h30 às 12h",
+      "13h30 às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Laranjal",
+    "address": "Rua São Borja, nº 683 Laranjal",
+    "cep": "96090-660",
+    "phone": "53 3226 4488",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Z3",
+    "address": "Rua Rafael Brusque, nº 147 Colônia Z3",
+    "cep": "96130-000",
+    "phone": "53 3199 0927",
+    "hours": [
+      "7h30 às 11h30",
+      "12h30 às 16h30"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Barro Duro",
+    "address": "Praça Aratiba, nº 12 Balneário dos Prazeres",
+    "cep": "96095-030",
+    "phone": "53 3199 0729",
+    "hours": [
+      "7h às 12h",
+      "13h às 16h",
+      "16h às 22h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Arco Íris",
+    "address": "Rua Pery Ribas, nº 523 Três Vendas",
+    "cep": "96087-190",
+    "phone": "53 3277 6203",
+    "hours": [
+      "8h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Pestano",
+    "address": "Av. Leopoldo Brod, nº 3220 Pestano",
+    "cep": "96070-370",
+    "phone": "53 3199 0575",
+    "hours": [
+      "8h as 12h e 13h as 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cohab Pestano",
+    "address": "Av. Leopoldo Brod, nº 2297 Pestano",
+    "cep": "96070-370",
+    "phone": "53 3199 0652",
+    "hours": [
+      "7h30 às 12h",
+      "13h às 16h30"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Getúlio Vargas",
+    "address": "Rua Sete Lot. G. Vargas, nº 184 Getúlio Vargas",
+    "cep": "96071-446",
+    "phone": "53 3199 0894",
+    "hours": [
+      "8h às 12h",
+      "13h30 às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Presídio",
+    "address": "Av. Cristóvão José dos Santos, nº 462 Três Vendas",
+    "cep": "96060-000",
+    "phone": "53 3228 6549",
+    "hours": [
+      "7h às 19h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Salgado Filho",
+    "address": "Av. Salgado Filho, nº 912 Ao lado do Hipódromo",
+    "cep": "96055-740",
+    "phone": "53 3199 0914",
+    "hours": [
+      "7h às 19h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Sanga Funda",
+    "address": "Av. Ildefonso Simões Lopes, 5225 Três Vendas",
+    "cep": "96060-290",
+    "phone": "53 3199 0926",
+    "hours": [
+      "8h às 12h",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Vila MunicipalUFPEL",
+    "address": "Rua Luciano Galete, nº 600 Três Vendas",
+    "cep": "96060-500",
+    "phone": "53 3199 0907",
+    "hours": [
+      "7h às 19h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cohab Fragata",
+    "address": "Rua Paulo Simões Lopes, nº 230 Fragata",
+    "cep": "96050-240",
+    "phone": "53 3271 9425",
+    "hours": [
+      "07h30 às 11h30",
+      "13h30 às 17h30"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cohab Guabiroba",
+    "address": "Rua Dr.Arnaldo da Silva Ferreira nº352 Fragata",
+    "cep": "96040-050",
+    "phone": "53 3199 0541",
+    "hours": [
+      "08h às 12h",
+      "13h às 17h",
+      "17h às 21h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "PAM Fragata",
+    "address": "Av. Pinheiro Machado, nº 168 Fragata",
+    "cep": "96040-500",
+    "phone": "53 3221 0362",
+    "hours": [
+      "07:30 às 11:30",
+      "13h às 17h"
+    ],
+    "turnos": []
   },
   {
     "name": "Virgílio Costa",
-    "address": "Rua: Epitácio Pessoa, 1291",
-    "phone": "3271 0715",
+    "address": "Rua Epitácio Pessoa, nº 1291 Fragata",
+    "cep": "96045-550",
+    "phone": "53 3199 0897",
     "hours": [
-      "8h às 12h",
+      "07h30 às 11h30",
       "13h às 17h"
     ],
-    "turnos": [
-      "M – SÍNDROMES GRIPAIS",
-      "T – ATENDIMENTO ROTINA"
-    ]
+    "turnos": []
+  },
+  {
+    "name": "Dom Pedro",
+    "address": "Rua Ulisses Batinga, nº 749 Fragata",
+    "cep": "96030-740",
+    "phone": "53 3271 3383",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Fraget",
+    "address": "Rua Jorn.Carlos Andrade, 241 Ant.Rua 03 Vila Real nº 81 Fragata",
+    "cep": "96040-242 / 96050-540",
+    "phone": "53 3199 0690",
+    "hours": [
+      "07h30 às 11:30",
+      "13h às 17h UBAI 18h às 00h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Simões Lopes",
+    "address": "Rua Visconde da Graça, nº 107 Simões Lopes",
+    "cep": "96025-390",
+    "phone": "53 3199 0923",
+    "hours": [
+      "07h30 às 11h30",
+      "13h às 17h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cascata",
+    "address": "Est. da Cascatinha, nº 4656 5º Distrito BR 392",
+    "cep": "96140-000",
+    "phone": "53 3277 5108",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cerrito Alegre",
+    "address": "Est. Cerrito Alegre, nº 5780 Ap: 850/Estrada Federeca, S/N Colônia 3º distrito",
+    "cep": "96105-000",
+    "phone": "53 3277 7054",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Cordeiro de Farias",
+    "address": "Ponte Cordeiro de Farias, nº 4455 Ap. 3045, Colônia Cordeiro de Farias 5º Distrito",
+    "cep": "96140-000",
+    "phone": "53 3224 7309",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Corrientes",
+    "address": "BR 116 – Corrientes, nº 6035 Ponte do Retiro",
+    "cep": "96070-560",
+    "phone": "53 3274 6605",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Grupelli",
+    "address": "Est. Grupelli, nº 4525 Ap:5700 7º Distrito",
+    "cep": "96145-000",
+    "phone": "53 3224 5011",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Maciel",
+    "address": "Colônia Maciel, nº 7240 8º Distrito",
+    "cep": "96140-000",
+    "phone": "53 3199 0774",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Monte bonito",
+    "address": "Estrada Monte Bonito 9º Distrito",
+    "cep": "96115-970",
+    "phone": "53 3277 3273",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Osório",
+    "address": "Colônia Osório 4º Distrito",
+    "cep": "96105-000",
+    "phone": "53 3277 4172",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Pedreiras",
+    "address": "Estrada Monte Bonito 9º Distrito",
+    "cep": "96115-970",
+    "phone": "53 3277 3272",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Santa Silvana",
+    "address": "Colônia Santa Silvana, nº 6010 Ap 1711 Bl A",
+    "cep": "96110-000",
+    "phone": "53 3277 8043",
+    "hours": [
+      "8h30 às 12h",
+      "13h às 15h30h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Triunfo",
+    "address": "Colônia Triunfo, nº 4320, Ap:80 8º Distrito",
+    "cep": "96145-000",
+    "phone": "53 3199 0709",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
+  },
+  {
+    "name": "Vila Nova",
+    "address": "Colônia Vila Nova 7º Distrito",
+    "cep": "96010-971",
+    "phone": "53 3224 7275",
+    "hours": [
+      "8h às 12h",
+      "13h às 16h"
+    ],
+    "turnos": []
   }
 ]
