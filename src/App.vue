@@ -4,6 +4,7 @@ import { RouterView } from "vue-router";
 import AccessibilityBar from "./components/AccessibilityBar.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import SiteHeader from "./components/SiteHeader.vue";
+import GuideChatbot from "./components/GuideChatbot.vue";
 
 const FONT_SCALE_STORAGE_KEY = "guia-acesso-font-scale";
 const HIGH_CONTRAST_STORAGE_KEY = "guia-acesso-high-contrast";
@@ -28,7 +29,9 @@ function toggleContrast() {
 }
 
 function getStoredFontScale() {
-  const storedValue = Number(getStoredPreference(FONT_SCALE_STORAGE_KEY));
+  const preference = getStoredPreference(FONT_SCALE_STORAGE_KEY);
+  if (preference === null || preference.trim() === "") return 1;
+  const storedValue = Number(preference);
 
   if (!Number.isFinite(storedValue)) {
     return 1;
@@ -94,5 +97,6 @@ watch(highContrast, (value) => {
 
     <RouterView />
     <SiteFooter />
+    <GuideChatbot />
   </div>
 </template>

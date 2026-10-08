@@ -72,10 +72,13 @@ const topics = [
 ];
 
 const narrationText = [
-  "Este guia ajuda você a acessar o Portal da Saúde com calma e segurança.",
-  "Aqui você aprende, em passos simples, como ver resultados de exames e acompanhar exames agendados.",
-  "Você não precisa de login para usar este guia.",
-  "Quando estiver pronto, clique nos botões de acesso para abrir o portal oficial."
+  "Este guia ajuda você a acessar os serviços oficiais de saúde de Pelotas com calma e segurança.",
+  "Para acompanhar encaminhamentos, use o botão Acessar Gercon.",
+  "Para consultar medicamentos e informações das farmácias municipais, use o botão Acessar Portal da Saúde.",
+  "Para dúvidas, sugestões ou reclamações, use o botão Ouvidoria SUS WhatsApp.",
+  "Na página Ajuda presencial, você pode encontrar sua UBS. Na página Quando procurar, você encontra orientações sobre os tipos de atendimento.",
+  "Este guia não realiza login e nunca solicita documentos, senhas ou códigos de acesso.",
+  "As consultas e os atendimentos acontecem nos canais oficiais. Se precisar de ajuda para navegar, abra o botão Precisa de ajuda."
 ].join(" ");
 
 let utteranceInUse = null;
@@ -286,7 +289,7 @@ function trackCareGuideClick() {
       <section id="inicio" class="content-section" aria-labelledby="inicio-facil">
         <h2 id="inicio-facil">Antes de começar</h2>
         <ul class="simple-list">
-          <li>Tenha CPF e documento pessoal por perto.</li>
+          <li>Este guia nunca solicita documentos, senhas ou códigos de acesso. O acesso aos serviços acontece nos canais oficiais.</li>
           <li>Use celular, tablet ou computador no seu tempo.</li>
           <li>Se precisar, peça ajuda de familiar, cuidador ou equipe da UBS.</li>
         </ul>

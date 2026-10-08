@@ -2,6 +2,21 @@
 
 Plataforma para facilitar o acesso dos usuarios do SUS aos servicos de saude em Pelotas.
 
+## Assistente do guia
+
+O botão **Precisa de ajuda?** está disponível em todas as páginas e oferece seis
+perguntas rápidas com respostas revisadas, links e leitura em voz alta quando
+suportada pelo navegador. O conteúdo fica em `src/data/chatbotTopics.js`.
+
+O assistente nunca solicita documentos ou dados pessoais. Não possui campos de
+texto, upload, login ou histórico persistente; as escolhas não são enviadas para
+analytics ou provedores de IA. As consultas e atendimentos acontecem nos canais
+oficiais externos. Não avalia sintomas nem recomenda tratamentos.
+
+Esta primeira versão funciona sem API ou chave. Uma futura integração com
+OpenRouter deverá ocorrer no servidor, preservar as respostas locais quando
+a API estiver indisponível e manter o mesmo escopo de orientação.
+
 ## Google Analytics (GA4)
 
 1. Crie uma propriedade GA4 no Google Analytics.
