@@ -16,6 +16,7 @@ export const chatbotTopics = [
   },
   {
     id: "ubs",
+    aiContext: "A página Ajuda presencial reúne a lista de UBSs e a busca da unidade de referência. A lista pode ser consultada sem preencher a busca. Dúvidas sobre o território devem ser confirmadas com a unidade ou no mapa oficial.",
     question: "Como encontro minha UBS?",
     answer: "A página Ajuda presencial reúne as UBSs e uma busca de unidade de referência. Você também pode consultar a lista de unidades sem preencher a busca. Confirme dúvidas sobre o território com a unidade ou no mapa oficial.",
     steps: ["Abra Ajuda presencial.", "Use Ver lista completa para consultar as unidades.", "Confira endereço, telefone e horário da unidade."],
@@ -23,6 +24,7 @@ export const chatbotTopics = [
   },
   {
     id: "acesso",
+    aiContext: "O acesso acontece no Gercon oficial. O guia apenas orienta a navegação e não realiza login ou recuperação de acesso. Se o problema continuar, procure orientação na sua UBS.",
     question: "Não consegui acessar o Gercon",
     answer: "O acesso é feito pelo Gercon oficial. Este guia não recupera acesso, não realiza login e nunca solicita documentos, senhas ou códigos.",
     steps: ["Tente abrir novamente o portal oficial pelo botão abaixo.", "Se o problema continuar, consulte sua UBS para receber orientação."],
@@ -38,6 +40,7 @@ export const chatbotTopics = [
   },
   {
     id: "atendimento",
+    aiContext: "A página Quando procurar explica os tipos de atendimento em UBS, UPA e Pronto Socorro. Para consultar essas informações, abra a página e leia ou ouça as orientações do guia.",
     question: "Onde vejo os tipos de atendimento?",
     answer: "A página Quando procurar explica os tipos de atendimento em UBS, UPA e Pronto Socorro. Este assistente ajuda a navegar pelo guia e não avalia sintomas nem indica tratamentos.",
     steps: ["Abra a página Quando procurar.", "Leia ou ouça as orientações do guia."],
