@@ -128,6 +128,10 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
       });
       if (!response.ok) { fallback(res, topic, response.status === 429 ? "rate_limited" : "provider_unavailable"); return; }
       const data = await response.json();
+      // O provedor também pode devolver um erro dentro de uma resposta HTTP 200.
+      if (data.error || !Array.isArray(data.choices) || !data.choices.length) {
+        fallback(res, topic, data.error?.code === 429 ? "rate_limited" : "provider_unavailable"); return;
+      }
       const choice = data.choices?.[0];
       if (choice?.finish_reason !== "stop") { fallback(res, topic, "invalid_response"); return; }
       const parsed = JSON.parse(choice.message?.content);

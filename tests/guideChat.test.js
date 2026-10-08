@@ -116,6 +116,22 @@ test("distingue limite do provedor de indisponibilidade sem expor erro bruto", a
   assert.ok(!JSON.stringify(result.body).includes("fake-test-key"));
 });
 
+test("trata erros do provedor dentro de HTTP 200 como indisponibilidade", async (t) => {
+  for (const [payload, reason] of [
+    [{ error: { code: 429, message: "fake-test-key" } }, "rate_limited"],
+    [{ error: { code: 503, message: "fake-test-key" } }, "provider_unavailable"],
+    [{ choices: [] }, "provider_unavailable"]
+  ]) {
+    const post = await setup(t, {
+      getEnv: () => ({ OPENROUTER_API_KEY: "fake-test-key" }),
+      fetchImpl: async () => Response.json(payload)
+    });
+    const result = await post();
+    assert.equal(result.body.reason, reason);
+    assert.ok(!JSON.stringify(result.body).includes("fake-test-key"));
+  }
+});
+
 test("limita chamadas por instância e libera nova janela", async (t) => {
   let clock = 0;
   let calls = 0;
