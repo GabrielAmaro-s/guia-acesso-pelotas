@@ -25,7 +25,7 @@ Crie `.env.local` na raiz do projeto (arquivo ignorado pelo Git):
 
 ```env
 OPENROUTER_API_KEY=sua-chave
-OPENROUTER_MODEL=openrouter/free
+OPENROUTER_MODEL=dots-studio/dots-3-note-preview:free
 ```
 
 Nunca use `VITE_` no nome da chave: isso a exporia no navegador. Execute
@@ -40,9 +40,13 @@ projeto para os ambientes desejados e publique a branch aprovada. A função
 Node.js `/api/chat` usa a chave apenas no servidor. Nenhuma chave deve ser
 colocada no código ou em commits. Use Node.js 22 ou superior.
 
-O padrão `openrouter/free` roteia para modelos gratuitos. A configuração aceita
-apenas esse router ou IDs terminados em `:free`, com preço máximo de tokens zero
-e sem ativar plugins pagos. A solicitação pede saída estruturada e provedores
+O padrão `dots-studio/dots-3-note-preview:free` fixa um modelo gratuito validado.
+A configuração aceita também o router `openrouter/free` ou IDs terminados em
+`:free`, com preço máximo de tokens zero
+e sem ativar plugins pagos. O raciocínio é desativado (`reasoning.effort: none`)
+para evitar que o limite de 700 tokens seja consumido antes da explicação curta;
+modelos com raciocínio obrigatório podem rejeitar essa configuração e acionar a
+resposta local. A solicitação pede saída estruturada e provedores
 com `data_collection: deny`; isso pode reduzir a disponibilidade dos modelos.
 Sem chave, erro, limite do provedor, resposta cortada/rejeitada ou timeout de
 20 segundos, o guia mantém a orientação local. O cliente cancela em 23 segundos

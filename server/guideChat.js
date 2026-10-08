@@ -10,6 +10,7 @@ estoques, serviços, contatos ou capacidades de consulta. O guia é apenas uma p
 NUNCA peça documentos, identificadores, dados pessoais, senhas, códigos, arquivos, imagens ou cadastro.
 Não mencione esses itens na resposta; o aviso de privacidade já é exibido na interface.
 Não avalie sintomas nem dê diagnósticos, tratamentos ou orientações clínicas.
+Explique apenas o caminho. Não repita avisos sobre os limites do assistente.
 Não crie links, números, perguntas adicionais, listas, HTML ou Markdown.
 Não prometa consultar, agendar, recuperar acesso ou enviar mensagens em nome da pessoa.
 Responda somente um objeto JSON com a propriedade "answer" contendo a explicação.`;
@@ -46,7 +47,7 @@ export function isSafeExplanation(answer) {
   if (typeof answer !== "string" || answer.trim().length < 20 || answer.length > MAX_ANSWER_LENGTH) return false;
   // Defesa adicional: não é um verificador semântico de fatos. Os links e passos
   // continuam fixos no conteúdo aprovado, independentemente da resposta do modelo.
-  return !/(?:https?:|www\.|[<>\d]|\[[^\]]*\]|\b(?:cpf|rg|cns|senha|documentos?|identidade|cadastro|comprovante|passaporte|carteirinha|diagn[oó]stico|sintomas?|tratamentos?|dosagem|dose|mg|receita)\b|documenta[cç][aã]o|identifica[cç][aã]o|certid[aã]o|cart[aã]o|c[oó]digo|nome completo|endere[cç]o|e-?mail|envi(?:e|ar)|informe|forne[cç]a|anexe|compartilhe|digite|preencha|me diga|seu telefone)/iu.test(answer);
+  return !/(?:https?:|www\.|[<>?\d]|\[[^\]]*\]|\b(?:cpf|rg|cns|senha|documentos?|identidade|cadastro|comprovante|passaporte|carteirinha|diagn[oó]sticos?|sintomas?|tratamentos?|dosagem|dose|mg|receita)\b|documenta[cç][aã]o|identifica[cç][aã]o|certid[aã]o|cart[aã]o|c[oó]digo|nome completo|seu\s+endere[cç]o|e-?mail|envi(?:e|ar)|informe|forne[cç]a|anexe|compartilhe|digite|preencha|me diga|seu telefone)/iu.test(answer);
 }
 
 export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl = globalThis.fetch, timeoutMs = 20000, now = Date.now } = {}) {
@@ -91,7 +92,7 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
 
     const env = getEnv();
     if (!env.OPENROUTER_API_KEY?.trim()) { fallback(res, topic, "not_configured"); return; }
-    const model = env.OPENROUTER_MODEL?.trim() || "openrouter/free";
+    const model = env.OPENROUTER_MODEL?.trim() || "dots-studio/dots-3-note-preview:free";
     // Não permite que uma configuração incorreta use um modelo pago.
     if (model !== "openrouter/free" && !model.endsWith(":free")) { fallback(res, topic, "invalid_model"); return; }
     if (now() - windowStart >= 60000) { windowStart = now(); callsInWindow = 0; }
@@ -111,9 +112,10 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
           model,
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: JSON.stringify({ question: topic.question, approvedAnswer: topic.answer, approvedSteps: topic.steps }) }
+            { role: "user", content: JSON.stringify({ question: topic.question, approvedAnswer: topic.aiContext || topic.answer, approvedSteps: topic.steps }) }
           ],
-          max_tokens: 350,
+          max_tokens: 700,
+          reasoning: { effort: "none", exclude: true },
           temperature: 0.2,
           provider: { data_collection: "deny", require_parameters: true, max_price: { prompt: 0, completion: 0 } },
           response_format: {

@@ -1,9 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { createGuideChatHandler } from "../server/guideChat.js";
+import { createGuideChatHandler, isSafeExplanation } from "../server/guideChat.js";
 
 const approvedExplanation = "Você pode acompanhar seu encaminhamento no Gercon oficial. Abra o portal pelo botão abaixo e siga as orientações de lá. Se precisar de ajuda, procure sua UBS.";
+
+test("permite consultar endereço público da UBS sem pedir endereço do usuário", () => {
+  assert.equal(isSafeExplanation("Veja os endereços das unidades na lista de UBSs do guia."), true);
+  assert.equal(isSafeExplanation("Para continuar, precisamos do seu endereço."), false);
+  assert.equal(isSafeExplanation("Qual unidade você procura?"), false);
+});
 const modelResponse = (answer = approvedExplanation, finishReason = "stop") => new Response(JSON.stringify({
   choices: [{ finish_reason: finishReason, message: { content: JSON.stringify({ answer }) } }]
 }), { headers: { "Content-Type": "application/json" } });
@@ -47,7 +53,8 @@ test("chama OpenRouter com chave só no servidor, conteúdo aprovado e modelo gr
       assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
       assert.equal(options.headers.Authorization, "Bearer fake-test-key");
       const payload = JSON.parse(options.body);
-      assert.equal(payload.model, "openrouter/free");
+      assert.equal(payload.model, "dots-studio/dots-3-note-preview:free");
+      assert.deepEqual(payload.reasoning, { effort: "none", exclude: true });
       assert.equal(payload.messages.length, 2);
       assert.match(payload.messages[0].content, /NUNCA peça documentos/);
       assert.deepEqual(Object.keys(JSON.parse(payload.messages[1].content)), ["question", "approvedAnswer", "approvedSteps"]);
