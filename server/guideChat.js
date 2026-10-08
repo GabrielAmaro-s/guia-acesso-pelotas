@@ -92,7 +92,7 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
 
     const env = getEnv();
     if (!env.OPENROUTER_API_KEY?.trim()) { fallback(res, topic, "not_configured"); return; }
-    const model = env.OPENROUTER_MODEL?.trim() || "dots-studio/dots-3-note-preview:free";
+    const model = env.OPENROUTER_MODEL?.trim() || "apodex/apodex-1.1-mini:free";
     // Não permite que uma configuração incorreta use um modelo pago.
     if (model !== "openrouter/free" && !model.endsWith(":free")) { fallback(res, topic, "invalid_model"); return; }
     if (now() - windowStart >= 60000) { windowStart = now(); callsInWindow = 0; }
@@ -118,7 +118,9 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
           reasoning: { effort: "none", exclude: true },
           temperature: 0.2,
           provider: { data_collection: "deny", require_parameters: true, max_price: { prompt: 0, completion: 0 } },
-          response_format: {
+          // O endpoint gratuito do Apodex aceita JSON, mas rejeita json_schema,
+          // apesar do catálogo anunciar structured_outputs. Validação local igual.
+          response_format: model === "apodex/apodex-1.1-mini:free" ? { type: "json_object" } : {
             type: "json_schema",
             json_schema: { name: "guide_explanation", strict: true, schema: {
               type: "object", properties: { answer: { type: "string" } }, required: ["answer"], additionalProperties: false

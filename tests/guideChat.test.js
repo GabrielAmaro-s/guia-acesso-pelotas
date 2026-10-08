@@ -53,20 +53,43 @@ test("chama OpenRouter com chave só no servidor, conteúdo aprovado e modelo gr
       assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
       assert.equal(options.headers.Authorization, "Bearer fake-test-key");
       const payload = JSON.parse(options.body);
-      assert.equal(payload.model, "dots-studio/dots-3-note-preview:free");
+      assert.equal(payload.model, "apodex/apodex-1.1-mini:free");
       assert.deepEqual(payload.reasoning, { effort: "none", exclude: true });
       assert.equal(payload.messages.length, 2);
       assert.match(payload.messages[0].content, /NUNCA peça documentos/);
       assert.deepEqual(Object.keys(JSON.parse(payload.messages[1].content)), ["question", "approvedAnswer", "approvedSteps"]);
       assert.equal(payload.provider.data_collection, "deny");
       assert.deepEqual(payload.provider.max_price, { prompt: 0, completion: 0 });
-      assert.equal(payload.response_format.type, "json_schema");
+      assert.deepEqual(payload.response_format, { type: "json_object" });
       return modelResponse();
     }
   });
   const result = await post();
   assert.deepEqual(result.body, { source: "ai", answer: approvedExplanation });
   assert.ok(!JSON.stringify(result.body).includes("fake-test-key"));
+});
+
+test("mantém JSON Schema para o modelo Dots alternativo", async (t) => {
+  const post = await setup(t, {
+    getEnv: () => ({ OPENROUTER_API_KEY: "fake-test-key", OPENROUTER_MODEL: "dots-studio/dots-3-note-preview:free" }),
+    fetchImpl: async (_, options) => {
+      const payload = JSON.parse(options.body);
+      assert.equal(payload.response_format.type, "json_schema");
+      assert.equal(payload.response_format.json_schema.strict, true);
+      return modelResponse();
+    }
+  });
+  assert.equal((await post()).body.source, "ai");
+});
+
+test("JSON do Apodex continua recusando campos extras", async (t) => {
+  const post = await setup(t, {
+    getEnv: () => ({ OPENROUTER_API_KEY: "fake-test-key" }),
+    fetchImpl: async () => Response.json({ choices: [{ finish_reason: "stop", message: {
+      content: JSON.stringify({ answer: approvedExplanation, extra: "campo inesperado" })
+    } }] })
+  });
+  assert.equal((await post()).body.reason, "invalid_response");
 });
 
 test("recusa configuração de modelo pago sem chamar provedor", async (t) => {

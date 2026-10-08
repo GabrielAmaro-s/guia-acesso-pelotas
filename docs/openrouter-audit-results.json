@@ -1,0 +1,252 @@
+{
+  "date": "2026-10-08T03:07:52.077Z",
+  "quotaBefore": {
+    "used": 20,
+    "limit": 50,
+    "remaining": 30
+  },
+  "timeoutMs": 20000,
+  "rows": [
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "topic": "encaminhamento",
+      "elapsedMs": 427,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 400,
+      "providerErrorCode": 400
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "topic": "encaminhamento",
+      "elapsedMs": 6908,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para ver seu encaminhamento, abra o Gercon, que é o canal oficial de consulta. Siga as instruções que aparecem no próprio portal. Se tiver dificuldade, procure ajuda na sua UBS."
+    },
+    {
+      "model": "liquid/lfm-2.5-2.6b:free",
+      "topic": "encaminhamento",
+      "elapsedMs": 94,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 404,
+      "providerErrorCode": 404
+    },
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "topic": "encaminhamento",
+      "elapsedMs": 40,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 404,
+      "providerErrorCode": 404
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "topic": "medicamentos",
+      "elapsedMs": 353,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 400,
+      "providerErrorCode": 400
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "topic": "medicamentos",
+      "elapsedMs": 3274,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para consultar medicamentos, abra o Portal da Saúde de Pelotas e procure pela opção de Pesquisa de Medicamentos ou Agendamento da Farmácia. O guia direciona para as informações oficiais do canal. Ele não consulta estoque, não faz agendamentos e não fornece orientações clínicas."
+    },
+    {
+      "model": "liquid/lfm-2.5-2.6b:free",
+      "topic": "medicamentos",
+      "elapsedMs": 68,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 404,
+      "providerErrorCode": 404
+    },
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "topic": "medicamentos",
+      "elapsedMs": 42,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 404,
+      "providerErrorCode": 404
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "topic": "ubs",
+      "elapsedMs": 300,
+      "source": "guide",
+      "reason": "provider_unavailable",
+      "providerStatus": 400,
+      "providerErrorCode": 400
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "topic": "ubs",
+      "elapsedMs": 2326,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "A página Ajuda presencial reúne a lista de UBSs e a busca da unidade de referência. A lista pode ser consultada sem preencher a busca. Dúvidas sobre o território devem ser confirmadas com a unidade ou no mapa oficial."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "encaminhamento",
+      "elapsedMs": 1405,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para ver seu encaminhamento, abra o Gercon pelo botão abaixo e siga as instruções do próprio portal oficial. Este guia apenas mostra o caminho e não acessa seu encaminhamento. Se não conseguir acessar, procure ajuda na sua UBS."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "medicamentos",
+      "elapsedMs": 1019,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você pode encontrar informações sobre medicamentos e retirada nas farmácias municipais pelo Portal da Saúde de Pelotas. O guia mostra os caminhos, mas não consulta estoque nem faz agendamentos. Basta seguir as orientações no canal oficial."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "ubs",
+      "elapsedMs": 1212,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você pode encontrar sua UBS na página Ajuda presencial, onde há uma lista completa de unidades. Basta abrir essa página e usar a opção Ver lista completa para consultar as unidades disponíveis. Se tiver dúvidas sobre o seu território, confirme as informações diretamente com a unidade ou no mapa oficial."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "acesso",
+      "elapsedMs": 1237,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "O acesso ao Gercon acontece no portal oficial. O guia apenas orienta a navegação e não realiza login ou recuperação de acesso. Se o problema continuar, procure orientação na sua UBS."
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "responseFormat": "json_schema",
+      "topic": "acesso",
+      "elapsedMs": 2654,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para acessar o Gercon, use o botão oficial que leva ao sistema. O guia só ajuda a navegar e não faz login ou recupera acesso. Caso persista o problema, procure orientação na sua UBS."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "ouvidoria",
+      "elapsedMs": 991,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "O guia mostra um link para o WhatsApp da Ouvidoria SUS Pelotas. Você conversa diretamente com esse canal oficial. Nenhuma mensagem é enviada por este assistente."
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "responseFormat": "json_schema",
+      "topic": "ouvidoria",
+      "elapsedMs": 2217,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "O guia de acesso à saúde de Pelotas direciona para o WhatsApp da Ouvidoria SUS Pelotas. Use o botão fornecido para iniciar a conversa diretamente no aplicativo. Lembre-se de que o atendimento é feito apenas nesse canal oficial."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "atendimento",
+      "elapsedMs": 1307,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você encontra os tipos de atendimento na página Quando procurar. Lá você pode ler ou ouvir as orientações do guia sobre UBS, UPA e Pronto Socorro. O guia é apenas um caminho para você acessar essas informações oficiais."
+    },
+    {
+      "model": "dots-studio/dots-3-note-preview:free",
+      "responseFormat": "json_schema",
+      "topic": "atendimento",
+      "elapsedMs": 2448,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para ver os tipos de atendimento, abra a página \"Quando procurar\". Nela, você encontra as informações sobre UBS, UPA e Pronto Socorro. Basta leitura ou ouvir as orientações do guia."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "encaminhamento",
+      "elapsedMs": 987,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Para ver seu encaminhamento, abra o Gercon pelo botão abaixo. Siga as instruções do próprio portal oficial. Se tiver dificuldade, procure ajuda na sua UBS."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "medicamentos",
+      "elapsedMs": 2121,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você pode encontrar informações sobre medicamentos no Portal da Saúde de Pelotas, acessando o botão disponível na tela. Lá você verá os caminhos para pesquisar medicamentos e agendar a retirada nas farmácias municipais. Lembre-se de que o guia apenas indica esses canais oficiais e não consulta estoque nem faz agendamentos."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "ubs",
+      "elapsedMs": 11048,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você pode encontrar sua UBS na página Ajuda presencial, onde há uma lista completa de unidades. Basta usar a busca ou a lista para ver o endereço, telefone e horário da unidade de referência. Para dúvidas sobre o seu território, confirme diretamente com a unidade ou no mapa oficial."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "acesso",
+      "elapsedMs": 1365,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "O guia apenas te mostra o caminho para o Gercon oficial, sem fazer login ou recuperar acesso por você. Tente abrir o portal novamente pelo botão abaixo. Se o problema continuar, procure sua UBS para receber ajuda."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "ouvidoria",
+      "elapsedMs": 1524,
+      "source": "guide",
+      "reason": "invalid_response",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "O guia é apenas uma ponte para o canal oficial da Ouvidoria, onde você poderá conversar diretamente. Abra o WhatsApp da Ouvidoria pelo botão abaixo e confira o destinatário antes de enviar sua mensagem. Toda a conversa acontece nesse canal externo, sem que nenhuma mensagem seja enviada por este assistente."
+    },
+    {
+      "model": "apodex/apodex-1.1-mini:free",
+      "responseFormat": "json_object",
+      "topic": "atendimento",
+      "elapsedMs": 1330,
+      "source": "ai",
+      "providerStatus": 200,
+      "finishReason": "stop",
+      "generatedAnswer": "Você encontra os tipos de atendimento na página Quando procurar, que mostra onde buscar ajuda em UBS, UPA e Pronto Socorro. Basta abrir essa página e ler ou ouvir as orientações do guia."
+    }
+  ]
+}

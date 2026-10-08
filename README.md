@@ -25,7 +25,7 @@ Crie `.env.local` na raiz do projeto (arquivo ignorado pelo Git):
 
 ```env
 OPENROUTER_API_KEY=sua-chave
-OPENROUTER_MODEL=dots-studio/dots-3-note-preview:free
+OPENROUTER_MODEL=apodex/apodex-1.1-mini:free
 ```
 
 Nunca use `VITE_` no nome da chave: isso a exporia no navegador. Execute
@@ -40,13 +40,16 @@ projeto para os ambientes desejados e publique a branch aprovada. A função
 Node.js `/api/chat` usa a chave apenas no servidor. Nenhuma chave deve ser
 colocada no código ou em commits. Use Node.js 22 ou superior.
 
-O padrão `dots-studio/dots-3-note-preview:free` fixa um modelo gratuito validado.
+O padrão `apodex/apodex-1.1-mini:free` fixa um modelo gratuito validado.
 A configuração aceita também o router `openrouter/free` ou IDs terminados em
 `:free`, com preço máximo de tokens zero
 e sem ativar plugins pagos. O raciocínio é desativado (`reasoning.effort: none`)
 para evitar que o limite de 700 tokens seja consumido antes da explicação curta;
 modelos com raciocínio obrigatório podem rejeitar essa configuração e acionar a
-resposta local. A solicitação pede saída estruturada e provedores
+resposta local. A solicitação pede JSON Object para Apodex
+(seu endpoint rejeita JSON Schema) e JSON Schema
+para os demais modelos. Em ambos os casos, o servidor exige apenas `answer` e
+aplica a mesma validação de conteúdo antes de exibir a explicação. A seleção usa provedores
 com `data_collection: deny`; isso pode reduzir a disponibilidade dos modelos.
 Sem chave, erro, limite do provedor, resposta cortada/rejeitada ou timeout de
 20 segundos, o guia mantém a orientação local. O cliente cancela em 23 segundos
@@ -70,6 +73,12 @@ acessíveis, inclusive quando a IA funciona. A narração usa o texto exibido.
 
 Validação: `npm test` testa a API com provedor simulado (não consome a chave);
 `npm run build` compila a interface. Um teste real exige a chave configurada.
+
+A escolha do modelo está documentada em [Auditoria dos modelos](docs/openrouter-model-audit.md).
+O script `node scripts/audit-free-models.mjs` realiza chamadas reais, consome a
+cota gratuita e verifica disponibilidade e preço antes de começar. Não faz parte
+dos testes automáticos. Use `--resume` para continuar uma rodada incompleta ou
+`--repeat-apodex` para repetir as seis perguntas com o modelo prioritário.
 
 Referências: [API HTTP](https://openrouter.ai/docs/quickstart),
 [router gratuito](https://openrouter.ai/openrouter/free),
