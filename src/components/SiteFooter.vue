@@ -17,7 +17,7 @@ const currentYear = new Date().getFullYear();
       </div>
       <div>
         <p class="footer-title">Observação</p>
-        <p>Este site não realiza login. Ele apenas orienta o uso do portal oficial de saúde.</p>
+        <p>Este site não realiza login e nunca solicita documentos, senhas ou códigos de acesso. Ele orienta o acesso aos canais oficiais de saúde.</p>
       </div>
     </div>
     <p class="footer-copy">{{ siteName }} • {{ currentYear }}</p>
