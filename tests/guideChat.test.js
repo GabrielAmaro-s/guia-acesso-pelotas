@@ -105,6 +105,17 @@ test("timeout retorna alternativa local", async (t) => {
   assert.equal((await post()).body.reason, "timeout");
 });
 
+test("distingue limite do provedor de indisponibilidade sem expor erro bruto", async (t) => {
+  const post = await setup(t, {
+    getEnv: () => ({ OPENROUTER_API_KEY: "fake-test-key" }),
+    fetchImpl: async () => new Response("Bearer fake-test-key", { status: 429 })
+  });
+  const result = await post();
+  assert.equal(result.body.reason, "rate_limited");
+  assert.equal(result.body.source, "guide");
+  assert.ok(!JSON.stringify(result.body).includes("fake-test-key"));
+});
+
 test("limita chamadas por instância e libera nova janela", async (t) => {
   let clock = 0;
   let calls = 0;

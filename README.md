@@ -51,6 +51,11 @@ com `data_collection: deny`; isso pode reduzir a disponibilidade dos modelos.
 Sem chave, erro, limite do provedor, resposta cortada/rejeitada ou timeout de
 20 segundos, o guia mantém a orientação local. O cliente cancela em 23 segundos
 e descarta respostas de perguntas anteriores ou do painel fechado.
+Os avisos distinguem demora, limite de uso e resposta recusada pela validação.
+Explicações bem-sucedidas são reaproveitadas em memória no navegador durante a
+visita, inclusive ao fechar e reabrir a ajuda. Recarregar a página limpa esse
+cache, limitado às seis perguntas públicas. Falhas não são armazenadas e não há
+tentativas automáticas que consumam a cota gratuita.
 
 Há um limite de 10 chamadas por minuto e 2 simultâneas **por instância**,
 sem coleta de IPs. Não é uma cota global: instâncias independentes reiniciam

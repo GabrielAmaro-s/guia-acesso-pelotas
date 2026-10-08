@@ -126,7 +126,7 @@ export function createGuideChatHandler({ getEnv = () => process.env, fetchImpl =
           }
         })
       });
-      if (!response.ok) { fallback(res, topic, "provider_unavailable"); return; }
+      if (!response.ok) { fallback(res, topic, response.status === 429 ? "rate_limited" : "provider_unavailable"); return; }
       const data = await response.json();
       const choice = data.choices?.[0];
       if (choice?.finish_reason !== "stop") { fallback(res, topic, "invalid_response"); return; }

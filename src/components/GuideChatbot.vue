@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { chatbotTopics } from "../data/chatbotTopics";
-import { requestGuideExplanation } from "../services/guideChat";
+import { explanationUnavailableNotice, requestGuideExplanation } from "../services/guideChat";
 
 const route = useRoute();
 const isOpen = ref(false);
@@ -94,7 +94,7 @@ async function explainWithAi() {
     const result = await requestGuideExplanation(selectedTopic.value.id, controller.signal);
     if (aiController !== controller) return;
     if (result.source === "ai") { stopAudio(); aiAnswer.value = result.answer; }
-    else aiNotice.value = "A IA não está disponível agora. As orientações do guia continuam abaixo.";
+    else aiNotice.value = explanationUnavailableNotice(result.reason);
   } catch {
     if (aiController === controller) aiNotice.value = "Não foi possível gerar outra explicação agora. Continue pelas orientações do guia.";
   } finally {
