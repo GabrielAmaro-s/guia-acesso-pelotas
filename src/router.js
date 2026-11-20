@@ -20,6 +20,11 @@ const router = createRouter({
       path: "/quando-procurar",
       name: "quando-procurar",
       component: QuandoProcurarPage
+    },
+    {
+      // Endereços antigos continuam funcionando
+      path: "/:caminho(prototipo|home-antiga)",
+      redirect: "/"
     }
   ]
 });

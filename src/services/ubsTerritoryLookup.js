@@ -1,5 +1,6 @@
 import ubsData from "../data/ubsData.json";
 import territoriesData from "../data/ubsTerritories.json";
+import { geometryContainsPoint } from "./geometry.js";
 
 const unidadesByName = new Map(ubsData.map((unidade) => [unidade.name, unidade]));
 
@@ -58,44 +59,7 @@ function sortPtBr(a, b) {
   return a.localeCompare(b, "pt-BR");
 }
 
-function geometryContainsPoint(geometry, point) {
-  if (geometry.type === "Polygon") {
-    return polygonContainsPoint(geometry.coordinates, point);
-  }
-
-  if (geometry.type === "MultiPolygon") {
-    return geometry.coordinates.some((polygon) => polygonContainsPoint(polygon, point));
-  }
-
-  return false;
-}
-
-function polygonContainsPoint(rings, point) {
-  if (!rings.length || !ringContainsPoint(rings[0], point)) {
-    return false;
-  }
-
-  return !rings.slice(1).some((hole) => ringContainsPoint(hole, point));
-}
-
-function ringContainsPoint(ring, point) {
-  const [longitude, latitude] = point;
-  let inside = false;
-
-  for (let current = 0, previous = ring.length - 1; current < ring.length; previous = current++) {
-    const [currentLongitude, currentLatitude] = ring[current];
-    const [previousLongitude, previousLatitude] = ring[previous];
-    const intersects =
-      currentLatitude > latitude !== previousLatitude > latitude &&
-      longitude <
-        ((previousLongitude - currentLongitude) * (latitude - currentLatitude)) /
-          (previousLatitude - currentLatitude) +
-          currentLongitude;
-
-    if (intersects) {
-      inside = !inside;
-    }
-  }
-
-  return inside;
+// Territórios (geometria do mapa) atendidos por uma UBS, para desenhar no mapa.
+export function getTerritoriesForUbs(ubsName) {
+  return territoriesData.territories.filter((territory) => territory.match?.ubsDataName === ubsName);
 }

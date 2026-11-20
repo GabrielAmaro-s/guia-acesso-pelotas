@@ -1,273 +1,129 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { computed } from "vue";
+import { useSpeech } from "../composables/useSpeech";
+import { Clock, HeartPulse, House, Phone, Volume2 } from "lucide-vue-next";
+import { CARE_NARRATION, CARE_PLACES, MANCHESTER } from "../data/guideContent";
 
-const speechSupported = ref(false);
-const isSpeaking = ref(false);
+// Ícone por lugar: a cor nunca é o único sinal (o PS também muda de ícone e de texto).
+const placeIcons = { UBS: House, UPA: Clock, PS: HeartPulse };
 
-const carePlaces = [
-  {
-    title: "UBS",
-    subtitle: "Unidade Básica de Saúde",
-    badge: "Primeiro atendimento",
-    description:
-      "A UBS, também conhecida como postinho, é a porta de entrada preferencial do SUS. Procure a UBS para necessidades de saúde de rotina, prevenção, acompanhamento e encaminhamentos.",
-    sections: [
-      {
-        title: "Rotina e acompanhamento",
-        items: [
-          "Consultas médicas e de enfermagem para avaliações gerais, sintomas leves e dores crônicas.",
-          "Saúde bucal, como limpeza, tratamento de cáries, extrações e prevenção.",
-          "Acompanhamento de pressão alta, diabetes, obesidade e doenças do coração ou respiratórias.",
-          "Acolhimento e suporte em saúde mental."
-        ]
-      },
-      {
-        title: "Prevenção e promoção da saúde",
-        items: [
-          "Vacinação de crianças, adolescentes e adultos.",
-          "Coleta de exame citopatológico e solicitação de mamografia conforme indicação.",
-          "Planejamento familiar, preservativos, testes de gravidez e orientações.",
-          "Pré-natal da gestante e pré-natal do parceiro."
-        ]
-      },
-      {
-        title: "Procedimentos e encaminhamentos",
-        items: [
-          "Testes rápidos para HIV, sífilis e hepatites.",
-          "Teste do pezinho entre o 3º e o 5º dia de vida do recém-nascido.",
-          "Curativos, procedimentos simples e retirada de medicamentos da lista municipal.",
-          "Solicitação de especialistas e exames complexos, com cadastro no sistema de regulação."
-        ]
-      }
-    ],
-    note: "Se não houver risco imediato, comece pela UBS. Ela ajuda a organizar o cuidado e acompanhar seu caso."
-  },
-  {
-    title: "UPA",
-    subtitle: "Unidade de Pronto Atendimento",
-    badge: "Urgência 24h",
-    description:
-      "Procure a UPA em situações de urgência que precisam de cuidado imediato, mas sem risco iminente de morte. A UPA funciona 24 horas, inclusive em finais de semana.",
-    sections: [
-      {
-        title: "Quando procurar",
-        items: [
-          "Dor forte, febre persistente, vômitos ou diarreia que não podem esperar consulta na UBS.",
-          "Sintomas agudos fora do horário de funcionamento da UBS.",
-          "Casos que precisam de avaliação rápida, mas sem sinais de emergência grave.",
-          "Situações classificadas como pouco urgentes ou urgentes na triagem."
-        ]
-      },
-      {
-        title: "Estrutura de urgência",
-        items: [
-          "Raio X e exames laboratoriais de urgência, quando necessários para diagnóstico rápido.",
-          "Atendimento por demanda espontânea ou chegada por serviços pré-hospitalares.",
-          "Profilaxia Pós-Exposição (PEP) em até 72 horas após situação de risco para HIV."
-        ]
-      }
-    ],
-    note: "A UPA é indicada para problemas agudos que não podem esperar, mas que não apresentam risco imediato de morte."
-  },
-  {
-    title: "PS",
-    subtitle: "Pronto Socorro",
-    badge: "Emergência grave",
-    description:
-      "O Pronto Socorro deve ser procurado em urgências e emergências de alta complexidade, quando há risco iminente de morte ou necessidade de intervenção imediata.",
-    sections: [
-      {
-        title: "Emergências com risco de vida",
-        items: [
-          "Suspeita de infarto, como dor intensa no peito.",
-          "Suspeita de AVC, também conhecido como derrame.",
-          "Hemorragias descontroladas ou falta de ar grave.",
-          "Traumas graves, acidentes de trânsito, quedas de altura, ferimentos graves ou fraturas expostas."
-        ]
-      },
-      {
-        title: "Casos de alta complexidade",
-        items: [
-          "Situações que exigem neurocirurgia, traumatologia, cirurgia vascular, torácica ou cardiologia pediátrica.",
-          "Casos de violência sexual, inclusive para atendimento de urgência e Profilaxia Pós-Exposição.",
-          "Quadros gravíssimos que exigem atendimento imediato ou cirúrgico."
-        ]
-      }
-    ],
-    note: "Em emergência grave, procure o Pronto Socorro ou acione o SAMU pelo número 192."
-  }
-];
 
-const manchesterItems = [
-  {
-    color: "Vermelha",
-    title: "Emergência",
-    description: "Atendimento imediato."
-  },
-  {
-    color: "Amarela",
-    title: "Urgência",
-    description: "Atendimento rápido."
-  },
-  {
-    color: "Verde ou Azul",
-    title: "Pouco ou não urgente",
-    description: "Pode haver encaminhamento para UPA ou UBS, conforme avaliação."
-  }
-];
+const { supported: speechSupported, speakingId, toggle } = useSpeech();
+const isSpeaking = computed(() => speakingId.value === "quando-procurar");
 
-const narrationText = [
-  "Esta página orienta quando procurar uma UBS, uma UPA ou o Pronto Socorro.",
-  "A UBS é o primeiro local para consultas de rotina, prevenção, vacinação, acompanhamento de doenças crônicas, saúde bucal, saúde mental, testes rápidos, curativos, medicamentos e encaminhamentos.",
-  "A UPA deve ser procurada em situações de urgência que precisam de cuidado imediato, mas sem risco iminente de morte, como dor forte, febre persistente, vômitos, diarreia ou sintomas agudos fora do horário da UBS.",
-  "O Pronto Socorro deve ser procurado em emergências graves, com risco de vida, como suspeita de infarto, AVC, falta de ar grave, hemorragias, traumas importantes ou fraturas expostas.",
-  "No Pronto Socorro, o atendimento segue a gravidade do caso pelo Protocolo de Manchester, e não a ordem de chegada.",
-  "Em emergência grave, acione o SAMU pelo número 192."
-].join(" ");
+const carePlaces = CARE_PLACES;
+const manchesterItems = MANCHESTER;
+const narrationText = CARE_NARRATION;
 
-let utteranceInUse = null;
-
-onMounted(() => {
-  speechSupported.value = typeof window !== "undefined" && "speechSynthesis" in window;
-});
-
-onBeforeUnmount(() => {
-  stopNarration();
-});
-
-function speakNarration() {
-  if (!speechSupported.value) return;
-
-  stopNarration();
-
-  const utterance = new SpeechSynthesisUtterance(narrationText);
-  utterance.lang = "pt-BR";
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
-
-  utterance.onend = () => {
-    isSpeaking.value = false;
-    utteranceInUse = null;
-  };
-
-  utterance.onerror = () => {
-    isSpeaking.value = false;
-    utteranceInUse = null;
-  };
-
-  utteranceInUse = utterance;
-  window.speechSynthesis.speak(utteranceInUse);
-  isSpeaking.value = true;
-}
-
-function stopNarration() {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-
-  if (utteranceInUse) {
-    window.speechSynthesis.cancel();
-    utteranceInUse = null;
-  }
-
-  isSpeaking.value = false;
+function toggleNarration() {
+  toggle("quando-procurar", narrationText);
 }
 </script>
 
 <template>
-  <main id="conteudo" class="care-page">
-    <section class="care-header">
-      <p class="help-kicker">Orientação de atendimento</p>
-      <h2>Quando procurar UBS, UPA ou Pronto Socorro?</h2>
-      <p>
-        Use esta página para entender qual serviço de saúde procurar conforme a situação. Em caso de
-        risco de morte, chame o SAMU pelo número <strong>192</strong> ou procure atendimento de emergência.
-      </p>
-    </section>
+  <main id="conteudo" class="acolhe care">
+    <header class="care-intro">
+      <h2>Para onde ir?</h2>
+      <p class="care-lead">Cada lugar cuida de um tipo de situação. Na dúvida, se não houver risco imediato, comece pela UBS.</p>
+      <button v-if="speechSupported" type="button" class="acolhe-secondary" :aria-pressed="isSpeaking"
+        @click="toggleNarration">
+        <Volume2 :size="18" aria-hidden="true" /> {{ isSpeaking ? "Parar áudio" : "Ouvir esta página" }}
+      </button>
+    </header>
 
-    <section class="content-section audio-guide care-audio" aria-labelledby="care-audio-titulo">
-      <h2 id="care-audio-titulo">Ouvir orientação</h2>
-      <p>Se preferir, clique para ouvir um resumo desta página em voz alta.</p>
-
-      <div class="audio-buttons">
-        <button type="button" class="audio-play" @click="speakNarration" :disabled="!speechSupported">
-          Ouvir orientação
-        </button>
-        <button type="button" class="audio-stop" @click="stopNarration" :disabled="!isSpeaking">
-          Parar áudio
-        </button>
+    <!-- O único bloco que deve chamar atenção: risco de vida -->
+    <section class="care-emergency" aria-labelledby="care-emergencia">
+      <div>
+        <h3 id="care-emergencia">Risco de vida? Ligue 192 agora</h3>
+        <p>Dor forte no peito, suspeita de AVC (derrame), falta de ar grave, sangramento que não para ou acidente grave.</p>
       </div>
-
-      <p class="audio-status" role="status" aria-live="polite">
-        <span v-if="!speechSupported">Seu navegador não suporta narração automática.</span>
-        <span v-else-if="isSpeaking">Narração em andamento.</span>
-        <span v-else>Narração pronta para iniciar.</span>
-      </p>
+      <a class="care-call" href="tel:192"><Phone :size="20" aria-hidden="true" /> Ligar para o SAMU (192)</a>
     </section>
 
-    <section class="care-summary" aria-label="Resumo rápido">
-      <article>
-        <strong>UBS</strong>
-        <span>Rotina, prevenção, acompanhamento e encaminhamentos.</span>
-      </article>
-      <article>
-        <strong>UPA</strong>
-        <span>Urgências que precisam de cuidado imediato, sem risco iminente de morte.</span>
-      </article>
-      <article>
-        <strong>Pronto Socorro</strong>
-        <span>Emergências graves, traumas importantes e risco de vida.</span>
-      </article>
-    </section>
-
-    <section class="care-grid" aria-label="Serviços de saúde">
-      <article v-for="place in carePlaces" :key="place.title" class="care-card">
-        <div class="care-card-header">
+    <section class="care-places" aria-label="Onde procurar atendimento">
+      <article v-for="place in carePlaces" :key="place.title" class="care-place" :class="{ 'is-urgent': place.urgent }">
+        <div class="care-place-head">
+          <span class="care-place-icon" aria-hidden="true"><component :is="placeIcons[place.title]" :size="26" /></span>
           <div>
-            <p class="care-badge">{{ place.badge }}</p>
-            <h3>{{ place.title }}</h3>
-            <p class="care-subtitle">{{ place.subtitle }}</p>
+            <h3>{{ place.subtitle }}</h3>
+            <p class="care-place-badge">{{ place.badge }}</p>
           </div>
         </div>
-
-        <p class="care-description">{{ place.description }}</p>
-
-        <div v-for="section in place.sections" :key="section.title" class="care-list-block">
-          <h4>{{ section.title }}</h4>
+        <p class="care-place-desc">{{ place.description }}</p>
+        <details v-for="section in place.sections" :key="section.title" class="care-place-more">
+          <summary>{{ section.title }}</summary>
           <ul>
             <li v-for="item in section.items" :key="item">{{ item }}</li>
           </ul>
-        </div>
-
-        <p class="care-note">{{ place.note }}</p>
+        </details>
+        <p class="care-place-note">{{ place.note }}</p>
       </article>
     </section>
 
-    <section class="manchester-section" aria-labelledby="manchester-titulo">
-      <div>
-        <p class="help-kicker">Triagem</p>
-        <h2 id="manchester-titulo">Protocolo de Manchester</h2>
-        <p>
-          No Pronto Socorro, o atendimento não acontece por ordem de chegada. A prioridade é definida pela
-          gravidade do caso.
-        </p>
-      </div>
-
-      <div class="manchester-grid">
-        <article v-for="item in manchesterItems" :key="item.color" class="manchester-card">
-          <strong>{{ item.color }}</strong>
-          <span>{{ item.title }}</span>
-          <p>{{ item.description }}</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="care-reminder">
-      <h2>Lembre-se</h2>
-      <p>
-        Para sintomas leves, renovação de receitas ou consultas de rotina, procure a UBS. Para sintomas
-        agudos que não podem esperar, especialmente fora do horário da UBS, procure a UPA. Para sinais de
-        gravidade ou risco de morte, acione o SAMU 192 ou procure o Pronto Socorro.
-      </p>
-      <RouterLink class="support-link" to="/">Voltar para o guia inicial</RouterLink>
+    <section class="care-triage" aria-labelledby="care-triagem">
+      <h3 id="care-triagem">No Pronto Socorro, quem está mais grave é atendido primeiro</h3>
+      <p>A ordem não é a de chegada. Uma equipe avalia cada pessoa e dá uma cor (Protocolo de Manchester):</p>
+      <ul class="care-colors">
+        <li v-for="item in manchesterItems" :key="item.color">
+          <span class="care-color-dot" :data-color="item.color" aria-hidden="true"></span>
+          <span><strong>{{ item.color }}: {{ item.title }}.</strong> {{ item.description }}</span>
+        </li>
+      </ul>
     </section>
   </main>
 </template>
+
+<style>
+.care-intro h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--ac-ink); }
+.care-lead { margin-top: 0.75rem; max-width: 52ch; font-size: 1.1em; line-height: 1.6; color: var(--ac-muted); }
+.care-intro .acolhe-secondary { margin-top: 1.25rem; }
+
+.care-emergency {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: 24px;
+  background: var(--ac-urgent-soft); color: var(--ac-urgent);
+}
+.care-emergency h3 { font-size: 1.35em; color: var(--ac-urgent); }
+.care-emergency p { margin-top: 0.4rem; max-width: 60ch; line-height: 1.55; }
+.care-call {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 52px; padding: 0 1.4rem; border-radius: 14px;
+  background: var(--ac-urgent); color: var(--ac-on-color); font-weight: 700; text-decoration: none;
+  transition: background-color var(--ac-dur) ease;
+}
+.care-call:hover { background: var(--ac-urgent-strong); }
+
+.care-places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; align-items: start; }
+.care-place { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; border-radius: 24px; background: var(--ac-paper); border: 1px solid var(--ac-line); }
+.care-place > * { margin: 0; }
+.care-place-head { display: flex; gap: 0.9rem; align-items: center; }
+.care-place-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--ac-green-soft); color: var(--ac-green); }
+.care-place h3 { font-size: 1.2em; color: var(--ac-ink); }
+.care-place-badge { margin: 0.15rem 0 0; color: var(--ac-muted); font-size: 0.92em; }
+.care-place-desc { line-height: 1.6; }
+.care-place-more { border-top: 1px solid var(--ac-line); padding-top: 0.75rem; }
+.care-place-more summary { min-height: 44px; display: flex; align-items: center; color: var(--ac-blue); font-weight: 600; cursor: pointer; }
+.care-place-more ul { margin: 0.25rem 0 0; padding-left: 1.2rem; line-height: 1.55; }
+.care-place-more li + li { margin-top: 0.4rem; }
+.care-place-note { padding: 0.75rem 1rem; border-radius: 12px; background: var(--ac-ochre-soft); line-height: 1.5; }
+.care-place.is-urgent { border-color: var(--ac-urgent-hover); }
+.care-place.is-urgent .care-place-icon { background: var(--ac-urgent-soft); color: var(--ac-urgent); }
+.care-place.is-urgent .care-place-note { background: var(--ac-urgent-soft); color: var(--ac-urgent); }
+
+.care-triage { margin-top: 2rem; max-width: 760px; }
+.care-triage h3 { font-size: 1.3em; color: var(--ac-ink); }
+.care-triage > p { margin-top: 0.5rem; color: var(--ac-muted); line-height: 1.6; }
+.care-colors { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.care-colors li { display: flex; gap: 0.75rem; align-items: baseline; line-height: 1.5; }
+.care-color-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--mt-blue); transform: translateY(2px); }
+.care-color-dot[data-color="Vermelha"] { background: var(--mt-red); }
+.care-color-dot[data-color="Amarela"] { background: var(--mt-yellow); }
+.care-color-dot[data-color="Verde ou Azul"] { background: linear-gradient(90deg, var(--mt-green) 50%, var(--mt-blue) 50%); }
+
+@media (max-width: 980px) {
+  .care-places { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .care-emergency { padding: 1.25rem; }
+  .care-call { width: 100%; justify-content: center; }
+}
+</style>

@@ -2,87 +2,94 @@
 
 Plataforma para facilitar o acesso dos usuarios do SUS aos servicos de saude em Pelotas.
 
-## Assistente do guia
+## Páginas
 
-O botão **Precisa de ajuda?** está disponível em todas as páginas e oferece seis
-perguntas rápidas com respostas revisadas, links e leitura em voz alta quando
-suportada pelo navegador. O conteúdo fica em `src/data/chatbotTopics.js`.
+- **Início (`/`)**: o que a pessoa veio fazer, em cinco caminhos (encaminhamento,
+  remédios, UBS, onde ir agora, Ouvidoria). Cada caminho abre os passos, o botão
+  do site oficial e a leitura em voz alta.
+- **Ajuda presencial (`/ajuda-presencial`)**: descobrir a UBS de referência pelo
+  endereço ou pela localização do aparelho, lista das UBSs com horário e
+  indicação de "dentro do horário agora", e mapa com o território de cada UBS.
+- **Quando procurar (`/quando-procurar`)**: UBS, UPA ou Pronto Socorro, com o
+  aviso de emergência (192) no topo.
 
-O assistente nunca solicita documentos ou dados pessoais. Não possui campos de
-texto, upload, login ou histórico persistente; as escolhas não são enviadas para
-analytics. As consultas e atendimentos acontecem nos canais
-oficiais externos. Não avalia sintomas nem recomenda tratamentos.
+Todo o texto de orientação (serviços, contatos, caminhos, UBS/UPA/PS) vem de
+`src/data/guideContent.js`. As páginas e a base de conhecimento do chat leem
+desse mesmo arquivo: atualize ali e tudo acompanha.
 
-As respostas revisadas funcionam sem chave. O botão **Explicar de outro jeito com
-IA** chama `/api/chat` e envia somente o ID de uma pergunta pronta. O servidor
-monta o contexto com o conteúdo aprovado e chama a API HTTP do OpenRouter.
-Não envia mensagens livres, histórico, dados pessoais ou documentos ao modelo.
-Passos e links permanecem no conteúdo revisado, sem serem gerados pela IA.
+## Assistente (chat com IA, `/api/conversa`)
 
-### Configuração local do OpenRouter
+O botão **Precisa de ajuda?** abre um chat: a pessoa escreve do seu jeito e a
+resposta aparece em tempo real (streaming via Server-Sent Events). As perguntas
+prontas continuam como atalhos no início da conversa.
 
-Crie `.env.local` na raiz do projeto (arquivo ignorado pelo Git):
+- **Contexto:** o servidor monta o prompt com o conteúdo do guia e a lista de
+  UBSs (`server/guideKnowledge.js`). A IA só responde com base nisso e diz
+  quando não sabe.
+- **Memória:** o histórico fica só na memória do navegador nesta visita. Cada
+  pedido envia as últimas 8 mensagens; nada é salvo no servidor.
+- **Botões:** a IA não escreve links. Ela indica os assuntos no fim
+  (`[[acoes: ubs]]`), o servidor esconde essa linha e o site mostra os botões
+  revisados.
+- **Segurança:** CPF, cartão SUS, telefone e e-mail são bloqueados no navegador
+  e removidos no servidor. Palavras de emergência ou crise mostram um aviso fixo
+  (192, 188) antes da resposta. Link, pedido de dados ou telefone fora da base
+  trocam a resposta por uma mensagem segura.
+- **Sem chave ou com erro:** o chat responde com as orientações revisadas. O
+  motivo aparece no terminal do servidor como `[conversa] modo local: ...`.
+- **Limites:** 500 caracteres por mensagem, 8 mensagens por minuto por IP,
+  30 por minuto e 4 simultâneas por instância. Esses limites ficam na memória
+  de cada instância; defina também um limite de gasto na chave no painel do
+  OpenRouter.
+
+### Configuração do OpenRouter
+
+Crie `.env.local` (ou `.env`) na raiz do projeto, arquivos ignorados pelo Git:
 
 ```env
 OPENROUTER_API_KEY=sua-chave
-OPENROUTER_MODEL=apodex/apodex-1.1-mini:free
+OPENROUTER_MODEL=dots-studio/dots-3-note-preview:free
 ```
 
-Nunca use `VITE_` no nome da chave: isso a exporia no navegador. Execute
-`npm run dev` e use o botão de IA em uma pergunta. A API local é servida pelo
-Vite e usa o mesmo handler Node.js da função `api/chat.js` da Vercel.
-`npm run preview` serve apenas o build estático e não inclui a API local.
+Nunca use `VITE_` no nome da chave: isso a exporia no navegador. Na Vercel,
+cadastre as mesmas duas variáveis no projeto. Só modelos gratuitos (`:free` ou
+`openrouter/free`) são aceitos; sem `OPENROUTER_MODEL`, o padrão é
+`openrouter/free`.
 
-### Configuração na Vercel após aprovação
+Os modelos gratuitos mudam com frequência. Dois comandos ajudam:
 
-Configure `OPENROUTER_API_KEY` e `OPENROUTER_MODEL` nas variáveis de ambiente do
-projeto para os ambientes desejados e publique a branch aprovada. A função
-Node.js `/api/chat` usa a chave apenas no servidor. Nenhuma chave deve ser
-colocada no código ou em commits. Use Node.js 22 ou superior.
+- `npm run diagnose:chat`: testa a chave e o modelo configurados.
+- `npm run find:model`: lista os modelos gratuitos de hoje, testa cada um com as
+  regras do chat e indica o mais rápido que funcionou.
 
-O padrão `apodex/apodex-1.1-mini:free` fixa um modelo gratuito validado.
-A configuração aceita também o router `openrouter/free` ou IDs terminados em
-`:free`, com preço máximo de tokens zero
-e sem ativar plugins pagos. O raciocínio é desativado (`reasoning.effort: none`)
-para evitar que o limite de 700 tokens seja consumido antes da explicação curta;
-modelos com raciocínio obrigatório podem rejeitar essa configuração e acionar a
-resposta local. A solicitação pede JSON Object para Apodex
-(seu endpoint rejeita JSON Schema) e JSON Schema
-para os demais modelos. Em ambos os casos, o servidor exige apenas `answer` e
-aplica a mesma validação de conteúdo antes de exibir a explicação. A seleção usa provedores
-com `data_collection: deny`; isso pode reduzir a disponibilidade dos modelos.
-Sem chave, erro, limite do provedor, resposta cortada/rejeitada ou timeout de
-20 segundos, o guia mantém a orientação local. O cliente cancela em 23 segundos
-e descarta respostas de perguntas anteriores ou do painel fechado.
-Os avisos distinguem demora, limite de uso e resposta recusada pela validação.
-Explicações bem-sucedidas são reaproveitadas em memória no navegador durante a
-visita, inclusive ao fechar e reabrir a ajuda. Recarregar a página limpa esse
-cache, limitado às seis perguntas públicas. Falhas não são armazenadas e não há
-tentativas automáticas que consumam a cota gratuita.
+O histórico da escolha de modelos está em [docs/openrouter-model-audit.md](docs/openrouter-model-audit.md).
 
-Há um limite de 10 chamadas por minuto e 2 simultâneas **por instância**,
-sem coleta de IPs. Não é uma cota global: instâncias independentes reiniciam
-esses contadores. Antes de ampliar o uso público, configure proteção de taxa
-para `/api/chat` na hospedagem; os limites da conta OpenRouter também se aplicam.
+## Mapa das UBSs
 
-As explicações são exibidas como texto, nunca HTML. A validação recusa formatos
-inesperados, links, números e termos de solicitação de dados ou orientação
-clínica. Essa defesa não garante equivalência semântica: revise gerações reais
-das seis perguntas antes da publicação. As orientações originais continuam
-acessíveis, inclusive quando a IA funciona. A narração usa o texto exibido.
+O mapa (Leaflet com mapa do OpenStreetMap) só carrega quando a pessoa pede.
+Ele mostra o território de cada UBS (de `src/data/ubsTerritories.json`) e, quando
+houver, o ponto exato da unidade (de `src/data/ubsLocations.json`).
 
-Validação: `npm test` testa a API com provedor simulado (não consome a chave);
-`npm run build` compila a interface. Um teste real exige a chave configurada.
+Para gerar ou atualizar os pontos exatos:
 
-A escolha do modelo está documentada em [Auditoria dos modelos](docs/openrouter-model-audit.md).
-O script `node scripts/audit-free-models.mjs` realiza chamadas reais, consome a
-cota gratuita e verifica disponibilidade e preço antes de começar. Não faz parte
-dos testes automáticos. Use `--resume` para continuar uma rodada incompleta ou
-`--repeat-apodex` para repetir as seis perguntas com o modelo prioritário.
+```bash
+npm run geocode:ubs
+```
 
-Referências: [API HTTP](https://openrouter.ai/docs/quickstart),
-[router gratuito](https://openrouter.ai/openrouter/free),
-[controle de provedores](https://openrouter.ai/docs/guides/routing/provider-selection).
+O script consulta o Nominatim (OpenStreetMap), uma UBS por segundo, e grava
+`src/data/ubsLocations.json`. Cada ponto só é marcado como `confirmado` quando
+cai dentro do território da própria UBS; os outros ficam para revisão manual e
+não aparecem no mapa. Revise o arquivo antes de publicar.
+
+Os mapas do OpenStreetMap são gratuitos para uso leve, com a atribuição que o
+mapa já mostra. Se o site tiver muito acesso, troque o endereço dos mapas em
+`src/components/UbsMap.vue` por um provedor próprio.
+
+## Deploy na Vercel
+
+O `vercel.json` manda todas as rotas da interface para o `index.html`, para que
+links diretos como `/ajuda-presencial` funcionem ao recarregar a página.
+Use Node.js 22 ou superior.
 
 ## Google Analytics (GA4)
 

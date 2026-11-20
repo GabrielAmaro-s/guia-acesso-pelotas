@@ -2,37 +2,51 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { chatbotTopics } from "../data/chatbotTopics";
-import { explanationUnavailableNotice, requestGuideExplanation } from "../services/guideChat";
+import { streamGuideReply } from "../services/guideConversation";
+import { containsPersonalData } from "../services/chatSafety";
+import { useSpeech } from "../composables/useSpeech";
 
+const MAX_CHARS = 500;
 const route = useRoute();
 const isOpen = ref(false);
-const selectedTopic = ref(null);
 const panel = ref(null);
 const launcher = ref(null);
-const answerHeading = ref(null);
-const speechSupported = ref(false);
-const isSpeaking = ref(false);
-const speechError = ref("");
-const aiAnswer = ref("");
-const aiNotice = ref("");
-const aiLoading = ref(false);
-const aiButton = ref(null);
-const answerText = computed(() => aiAnswer.value || selectedTopic.value?.answer || "");
-const actions = computed(() => selectedTopic.value
-  ? [selectedTopic.value.action, selectedTopic.value.secondaryAction].filter(Boolean)
-  : []);
-let activeUtterance = null;
+const log = ref(null);
+const input = ref(null);
+const draft = ref("");
+const messages = ref([]); // só em memória: some ao recarregar a página
+const streaming = ref(false);
+const announcement = ref("");
+const { supported: speechSupported, speakingId, toggle: toggleSpeech, stop: stopAudio } = useSpeech({ stopOnUnmount: false });
+let controller = null;
 let previousBodyOverflow = "";
-let aiController = null;
+let nextId = 1;
+
+const hasPersonalData = computed(() => containsPersonalData(draft.value));
+const canSend = computed(() => draft.value.trim().length > 0 && !streaming.value && !hasPersonalData.value);
+const nearLimit = computed(() => draft.value.length > MAX_CHARS - 100);
+const topicsById = Object.fromEntries(chatbotTopics.map((t) => [t.id, t]));
+
+// Outras partes do site podem abrir o chat já com uma pergunta (ex.: campo da home).
+async function onAskFromPage(event) {
+  await openChat();
+  const text = event.detail?.text?.trim();
+  if (!text) return;
+  // Com dado pessoal, deixa no campo para o aviso aparecer em vez de enviar.
+  if (containsPersonalData(text) || streaming.value) { draft.value = text; return; }
+  send(text);
+}
 
 onMounted(() => {
-  speechSupported.value = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  window.addEventListener("guia:perguntar", onAskFromPage);
 });
 onBeforeUnmount(() => {
-  resetExplanation();
+  window.removeEventListener("guia:perguntar", onAskFromPage);
+  stopStreaming();
   stopAudio();
   if (isOpen.value) document.body.style.overflow = previousBodyOverflow;
 });
+// Ao navegar por um botão de ação, fecha o painel mas mantém a conversa.
 watch(() => route.fullPath, closeChat);
 
 async function openChat() {
@@ -41,122 +55,138 @@ async function openChat() {
   document.body.style.overflow = "hidden";
   isOpen.value = true;
   await nextTick();
-  panel.value?.querySelector("button")?.focus();
+  scrollToBottom(true);
+  input.value?.focus();
 }
 
 async function closeChat() {
   if (!isOpen.value) return;
+  stopStreaming();
   stopAudio();
-  resetExplanation();
   document.body.style.overflow = previousBodyOverflow;
   isOpen.value = false;
-  selectedTopic.value = null;
   await nextTick();
   launcher.value?.focus();
 }
 
-async function selectTopic(topic) {
+function newConversation() {
+  stopStreaming();
   stopAudio();
-  resetExplanation();
-  speechError.value = "";
-  selectedTopic.value = topic;
+  messages.value = [];
+  announcement.value = "Nova conversa iniciada.";
+  input.value?.focus();
+}
+
+function actionsFor(message) {
+  const seen = new Set();
+  return (message.actions || [])
+    .flatMap((id) => [topicsById[id]?.action, topicsById[id]?.secondaryAction])
+    .filter((a) => a && !seen.has(a.label) && seen.add(a.label))
+    .slice(0, 3);
+}
+
+function isNearBottom() {
+  const el = log.value;
+  return !el || el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+}
+
+function scrollToBottom(force = false) {
+  const el = log.value;
+  if (el && (force || isNearBottom())) el.scrollTop = el.scrollHeight;
+}
+
+function offlineTopicAnswer(question) {
+  const topic = chatbotTopics.find((t) => t.question === question);
+  if (!topic) return null;
+  return `${topic.answer}\n\n${topic.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
+}
+
+async function send(text = draft.value) {
+  const question = text.trim().slice(0, MAX_CHARS);
+  if (!question || streaming.value || containsPersonalData(question)) return;
+  stopAudio();
+  draft.value = "";
+  messages.value.push({ id: nextId++, role: "user", text: question });
+  const reply = { id: nextId++, role: "assistant", text: "", actions: [], status: "streaming", safety: "", local: false };
+  messages.value.push(reply);
+  const message = messages.value.at(-1); // versão reativa
+  streaming.value = true;
+  announcement.value = "Assistente digitando.";
   await nextTick();
-  answerHeading.value?.focus();
-  answerHeading.value?.scrollIntoView({ block: "nearest" });
-}
+  scrollToBottom(true);
 
-async function showQuestions() {
-  stopAudio();
-  resetExplanation();
-  selectedTopic.value = null;
-  speechError.value = "";
-  await nextTick();
-  panel.value?.querySelector(".chatbot-question")?.focus();
-}
-
-function resetExplanation() {
-  aiController?.abort();
-  aiController = null;
-  aiAnswer.value = "";
-  aiNotice.value = "";
-  aiLoading.value = false;
-}
-
-async function explainWithAi() {
-  if (!selectedTopic.value || aiLoading.value) return;
-  stopAudio();
-  aiNotice.value = "";
-  aiLoading.value = true;
-  const controller = new AbortController();
-  aiController = controller;
-  const timeout = setTimeout(() => controller.abort(), 23000);
+  controller = new AbortController();
+  const current = controller;
   try {
-    const result = await requestGuideExplanation(selectedTopic.value.id, controller.signal);
-    if (aiController !== controller) return;
-    if (result.source === "ai") { stopAudio(); aiAnswer.value = result.answer; }
-    else aiNotice.value = explanationUnavailableNotice(result.reason);
-  } catch {
-    if (aiController === controller) aiNotice.value = "Não foi possível gerar outra explicação agora. Continue pelas orientações do guia.";
-  } finally {
-    clearTimeout(timeout);
-    if (aiController === controller) {
-      aiLoading.value = false;
-      aiController = null;
-      await nextTick();
-      if (isOpen.value && selectedTopic.value) aiButton.value?.focus();
+    await streamGuideReply(messages.value.slice(0, -1), {
+      signal: current.signal,
+      onEvent(event, data) {
+        if (event === "safety") message.safety = data.text;
+        if (event === "delta") message.text += data.text;
+        if (event === "replace") {
+          // Sem IA: mostra a orientação revisada da pergunta pronta, se houver.
+          message.text = offlineTopicAnswer(question) || data.text;
+          message.actions = data.actions || [];
+          message.local = true;
+        }
+        if (event === "done") {
+          if (typeof data.text === "string") message.text = data.text;
+          if (data.actions) message.actions = data.actions;
+          message.truncated = Boolean(data.truncated);
+        }
+        nextTick(() => scrollToBottom());
+      }
+    });
+    if (!message.text) throw new Error("empty_reply");
+  } catch (error) {
+    if (current.signal.aborted) {
+      message.truncated = true;
+      if (!message.text) { message.text = "Resposta interrompida."; message.local = true; }
+    } else {
+      message.text = "Não consegui responder agora. Tente de novo em instantes ou use as perguntas prontas.";
+      message.local = true;
+      message.failed = true;
+      message.retry = question;
     }
+  } finally {
+    if (controller === current) controller = null;
+    message.status = "done";
+    streaming.value = false;
+    announcement.value = message.safety ? `${message.safety} ${message.text}` : `Resposta: ${message.text}`;
+    await nextTick();
+    scrollToBottom();
+    if (isOpen.value) input.value?.focus();
   }
 }
 
-function showOriginalAnswer() {
-  stopAudio();
-  resetExplanation();
+function retry(message) {
+  const question = message.retry;
+  // Remove a pergunta e a resposta que falharam e tenta de novo.
+  messages.value = messages.value.filter((m) => m.id !== message.id && m.id !== message.id - 1);
+  send(question);
 }
 
-function stopAudio() {
-  if (activeUtterance) {
-    // Ignore callbacks from a cancelled utterance when a new one starts.
-    activeUtterance.onend = null;
-    activeUtterance.onerror = null;
-    window.speechSynthesis.cancel();
-    activeUtterance = null;
-  }
-  isSpeaking.value = false;
+function stopStreaming() {
+  controller?.abort();
+  controller = null;
 }
 
-function speakAnswer() {
-  if (!speechSupported.value || !selectedTopic.value) return;
-  stopAudio();
-  speechError.value = "";
-  const topic = selectedTopic.value;
-  const utterance = new SpeechSynthesisUtterance([
-    topic.question, answerText.value, ...topic.steps,
-    "Este guia nunca solicita documentos ou dados pessoais."
-  ].join(" "));
-  utterance.lang = "pt-BR";
-  utterance.rate = 0.9;
-  utterance.onend = () => { isSpeaking.value = false; activeUtterance = null; };
-  utterance.onerror = () => {
-    isSpeaking.value = false;
-    activeUtterance = null;
-    speechError.value = "Não foi possível ouvir agora. Você pode ler a resposta acima.";
-  };
-  activeUtterance = utterance;
-  isSpeaking.value = true;
-  window.speechSynthesis.speak(utterance);
+function onKeydownInput(event) {
+  if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); if (canSend.value) send(); }
+}
+
+function speak(message) {
+  toggleSpeech(`chat-${message.id}`, [message.safety, message.text].filter(Boolean).join(" "));
 }
 
 function handleKeydown(event) {
   if (event.key === "Escape") { event.preventDefault(); closeChat(); return; }
   if (event.key !== "Tab") return;
-  const elements = [...panel.value.querySelectorAll("button:not([disabled]), a[href]")];
+  const elements = [...panel.value.querySelectorAll("button:not([disabled]), a[href], textarea:not([disabled])")];
   const first = elements[0];
   const last = elements[elements.length - 1];
-  if (event.shiftKey && (document.activeElement === first || document.activeElement === answerHeading.value)) {
-    event.preventDefault(); last?.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault(); first?.focus();
-  }
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
 }
 </script>
 
@@ -171,51 +201,65 @@ function handleKeydown(event) {
       aria-labelledby="chatbot-title" aria-describedby="chatbot-privacy" @keydown="handleKeydown">
       <header class="chatbot-header">
         <h2 id="chatbot-title">Ajuda com o guia</h2>
-        <button class="chatbot-control" type="button" @click="closeChat" aria-label="Fechar ajuda">Fechar</button>
+        <div class="chatbot-header-actions">
+          <button v-if="messages.length" class="chatbot-ghost" type="button" @click="newConversation">Nova conversa</button>
+          <button class="chatbot-ghost" type="button" @click="closeChat" aria-label="Fechar ajuda">Fechar</button>
+        </div>
       </header>
-      <p id="chatbot-privacy" class="chatbot-notice">
-        Somos uma ponte para os canais oficiais. Nunca solicitamos documentos ou dados pessoais.
-      </p>
-      <div class="chatbot-content">
-        <template v-if="!selectedTopic">
-          <p>Olá! Escolha sua dúvida para ver o próximo passo.</p>
-          <div class="chatbot-questions">
-            <button v-for="topic in chatbotTopics" :key="topic.id" class="chatbot-question"
-              type="button" @click="selectTopic(topic)">{{ topic.question }}</button>
-          </div>
-        </template>
-        <template v-else>
-          <h3 ref="answerHeading" tabindex="-1">{{ selectedTopic.question }}</h3>
-          <div class="chatbot-ai-tools">
-            <button v-if="!aiAnswer" ref="aiButton" class="chatbot-control" type="button" :disabled="aiLoading" @click="explainWithAi">
-              {{ aiLoading ? "Preparando explicação..." : "Explicar de outro jeito com IA" }}
-            </button>
-            <button v-else ref="aiButton" class="chatbot-control" type="button" @click="showOriginalAnswer">Ver orientação original</button>
-            <p class="chatbot-caption" role="status" aria-live="polite">
-              {{ aiLoading ? "Aguarde. Você já pode usar as orientações abaixo." : aiNotice || (aiAnswer ? "Explicação com IA baseada no guia. Confira os passos e canais oficiais abaixo." : "A IA recebe apenas o conteúdo do guia sobre a opção escolhida.") }}
-            </p>
-          </div>
-          <p>{{ answerText }}</p>
-          <ol><li v-for="step in selectedTopic.steps" :key="step">{{ step }}</li></ol>
-          <div class="chatbot-actions">
-            <template v-for="action in actions" :key="action.label">
-              <RouterLink v-if="action.to" class="chatbot-action" :to="action.to">{{ action.label }}</RouterLink>
-              <a v-else class="chatbot-action" :href="action.href" target="_blank" rel="noopener noreferrer">
-                {{ action.label }} <span class="chatbot-external">(abre outro site)</span>
-              </a>
-            </template>
-          </div>
-          <div v-if="speechSupported" class="chatbot-audio">
-            <button class="chatbot-control" type="button" @click="isSpeaking ? stopAudio() : speakAnswer()">
-              {{ isSpeaking ? "Parar áudio" : "Ouvir resposta" }}
-            </button>
-          </div>
-          <p v-else class="chatbot-caption">A leitura em voz alta não está disponível neste navegador.</p>
-          <p role="status" class="chatbot-caption">{{ speechError || (isSpeaking ? "Lendo resposta em voz alta." : "") }}</p>
-          <button class="chatbot-control chatbot-back" type="button" @click="showQuestions">Ver outras perguntas</button>
-        </template>
+
+      <div ref="log" class="chatbot-log" role="log" aria-label="Conversa" :aria-busy="streaming">
+        <div class="chat-msg chat-msg--assistant">
+          <p class="chat-bubble">Olá! Pergunte do seu jeito. Por exemplo: qual o horário do posto do Fragata?</p>
+        </div>
+        <div v-if="!messages.length" class="chatbot-chips" aria-label="Perguntas prontas">
+          <button v-for="topic in chatbotTopics" :key="topic.id" class="chatbot-chip" type="button"
+            @click="send(topic.question)">{{ topic.question }}</button>
+        </div>
+
+        <div v-for="message in messages" :key="message.id" :class="['chat-msg', `chat-msg--${message.role}`]">
+          <span class="chatbot-sr">{{ message.role === "user" ? "Você disse:" : "Assistente:" }}</span>
+          <p v-if="message.safety" class="chat-safety" role="alert">{{ message.safety }}</p>
+          <p v-if="message.text || message.status !== 'streaming'" class="chat-bubble">{{ message.text }}</p>
+          <p v-else class="chat-bubble chat-typing" aria-hidden="true"><span></span><span></span><span></span></p>
+
+          <template v-if="message.role === 'assistant' && message.status === 'done'">
+            <p v-if="message.truncated" class="chatbot-caption">Resposta interrompida.</p>
+            <div v-if="actionsFor(message).length" class="chat-actions">
+              <template v-for="action in actionsFor(message)" :key="action.label">
+                <RouterLink v-if="action.to" class="chatbot-action" :to="action.to">{{ action.label }}</RouterLink>
+                <a v-else class="chatbot-action" :href="action.href" target="_blank" rel="noopener noreferrer">
+                  {{ action.label }} <span class="chatbot-external">(abre outro site)</span>
+                </a>
+              </template>
+            </div>
+            <div class="chat-tools">
+              <button v-if="message.failed" class="chatbot-link" type="button" @click="retry(message)">Tentar de novo</button>
+              <button v-if="speechSupported && !message.failed" class="chatbot-link" type="button" @click="speak(message)">
+                {{ speakingId === `chat-${message.id}` ? "Parar áudio" : "Ouvir resposta" }}
+              </button>
+              <span v-if="!message.local && !message.failed" class="chatbot-caption">Gerado por IA a partir do guia</span>
+            </div>
+          </template>
+        </div>
       </div>
-      <p class="chatbot-caption chatbot-footer">As orientações do guia estão sempre disponíveis. Consultas e atendimentos acontecem nos canais oficiais.</p>
+
+      <form class="chatbot-form" @submit.prevent="send()">
+        <label for="chatbot-input" class="chatbot-sr">Escreva sua dúvida</label>
+        <p v-if="hasPersonalData" id="chatbot-pii" class="chatbot-warning" role="alert">
+          Parece que você digitou um número pessoal ou e-mail. Apague antes de enviar: o guia não precisa desses dados.
+        </p>
+        <div class="chatbot-input-row">
+          <textarea id="chatbot-input" ref="input" v-model="draft" rows="2" :maxlength="MAX_CHARS"
+            placeholder="Escreva sua dúvida..." :aria-describedby="hasPersonalData ? 'chatbot-pii chatbot-privacy' : 'chatbot-privacy'"
+            @keydown="onKeydownInput"></textarea>
+          <button v-if="streaming" class="chatbot-send" type="button" @click="stopStreaming">Parar</button>
+          <button v-else class="chatbot-send" type="submit" :aria-disabled="!canSend">Enviar</button>
+        </div>
+        <p id="chatbot-privacy" class="chatbot-hint">
+          <span v-if="nearLimit">{{ draft.length }} de {{ MAX_CHARS }} caracteres. </span>Não compartilhe documentos nem senhas. Emergência: <strong>192</strong>.
+        </p>
+      </form>
+      <p class="chatbot-sr" role="status" aria-live="polite">{{ announcement }}</p>
     </section>
   </div>
 </template>
