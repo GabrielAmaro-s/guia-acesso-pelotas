@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!api/|assets/|images/|videos/|fonts/).*)", "destination": "/index.html" }
+  ]
+}

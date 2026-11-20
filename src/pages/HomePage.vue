@@ -1,388 +1,249 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import GuideTopic from "../components/GuideTopic.vue";
+// Home do guia (rota /). Organizada pelo que a pessoa veio fazer:
+// cada tarefa tem um caminho só, com os passos e o botão oficial juntos.
+import { computed, ref } from "vue";
+import { useSpeech } from "../composables/useSpeech";
+import {
+  ChevronRight, ClipboardList, Compass, ExternalLink, MapPin, MessageCircle,
+  Phone, Pill, PlayCircle, ShieldCheck, Volume2
+} from "lucide-vue-next";
 import { trackAnalyticsEvent } from "../services/analytics";
+import { TASKS } from "../data/guideContent";
 
-const healthPortalUrl2 = "https://saude.procempa.com.br/cidadao/#!/";
-const healthPortalUrl = "https://www.pelotas.com.br/saude";
-const ombudsmanWhatsAppUrl =
-  "https://wa.me/5553991126094?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Ouvidoria%20do%20SUS%20Pelotas.";
 const bannerSrc = "/images/banner-pelotas.png";
-const whatsAppLogoSrc = "/images/logo-whatsapp.png";
 const videoSrc = "/videos/guia-portal-ubs.mp4";
 const captionsSrc = "/videos/guia-portal-ubs.vtt";
 
-const speechSupported = ref(false);
-const isSpeaking = ref(false);
-const activeSection = ref("introducao");
+const taskIcons = { encaminhamento: ClipboardList, remedios: Pill, ubs: MapPin, "onde-ir": Compass, ouvidoria: MessageCircle };
+const tasks = TASKS.map((task) => ({ ...task, icon: taskIcons[task.id] }));
 
-const sectionNavItems = [
-  { id: "introducao", label: "Visão geral" },
-  { id: "audio", label: "Ouvir instruções" },
-  { id: "inicio", label: "Antes de começar" },
-  { id: "video", label: "Vídeo explicativo" },
-  { id: "passos", label: "Passo a passo" },
-  { id: "acesso-rapido", label: "Acesso ao portal" },
-  { id: "quando-procurar", label: "Quando procurar" },
-  { id: "suporte", label: "Ajuda presencial" }
-];
+const selectedId = ref(null);
+const selected = computed(() => tasks.find((t) => t.id === selectedId.value) || null);
+const question = ref("");
+const panelHeading = ref(null);
+const { supported: speechSupported, speakingId, toggle, stop: stopAudio } = useSpeech();
 
-const topics = [
-  {
-    title: "• Ver encaminhamentos no Gercon",
-    description: "Use este caminho para visualizar seus encaminhamentos.",
-    steps: [
-      "Clique em Acessar Gercon.",
-      "Tenha em mãos o Cartão do Sus e o código de acesso.",
-      "Confira o andamento do seu encaminhamento."
-    ],
-    hint: "Tenha Cartão do SUS e código de acesso em mãos para agilizar."
-  },
-  {
-    title: "• Portal da Saúde de Pelotas",
-    description: "Consulte horários e locais de Farmácias Municipais, pesquisas de medicamentos",
-    steps: [
-      "Clique em Acessar Portal da Saúde.",
-      "Selecione Agendamento da Farmácia para agendar retirada de medicamentos",
-      "Selecione Pesquisa de Medicamentos para verificar estoque nas farmácias municipais",
-      "Confirme as informações do atendimento."
-    ],
-    hint: "Se tiver dúvidas, peça confirmação na sua UBS."
-  },
-  {
-    title: "• Falar com a Ouvidoria SUS pelo WhatsApp",
-    description: "Use este contato para registrar reclamações, sugestões ou dúvidas sobre o SUS em Pelotas.",
-    steps: [
-      "Clique em Ouvidoria SUS WhatsApp.",
-      "O WhatsApp abrirá uma conversa com o número (53) 99112-6094.",
-      "Envie sua mensagem de segunda a sexta-feira, das 8h às 14h."
-    ],
-    hint: "Tenha CPF, Cartão SUS e dados do atendimento em mãos para facilitar o registro."
-  },
-  {
-    title: "• Repetir o processo quando precisar",
-    description: "Este guia pode ser consultado sempre que necessário.",
-    steps: [
-      "Volte para esta página quando quiser.",
-      "Assista ao vídeo novamente ou use o botão de áudio.",
-      "Use os botões de acesso para abrir os portais oficiais ou o WhatsApp da Ouvidoria."
-    ],
-    hint: "Compartilhe este guia com familiares e cuidadores."
-  }
-];
 
-const narrationText = [
-  "Este guia ajuda você a acessar os serviços oficiais de saúde de Pelotas com calma e segurança.",
-  "Para acompanhar encaminhamentos, use o botão Acessar Gercon.",
-  "Para consultar medicamentos e informações das farmácias municipais, use o botão Acessar Portal da Saúde.",
-  "Para dúvidas, sugestões ou reclamações, use o botão Ouvidoria SUS WhatsApp.",
-  "Na página Ajuda presencial, você pode encontrar sua UBS. Na página Quando procurar, você encontra orientações sobre os tipos de atendimento.",
-  "Este guia não realiza login e nunca solicita documentos, senhas ou códigos de acesso.",
-  "As consultas e os atendimentos acontecem nos canais oficiais. Se precisar de ajuda para navegar, abra o botão Precisa de ajuda."
-].join(" ");
-
-let utteranceInUse = null;
-let sectionObserver = null;
-
-onMounted(() => {
-  speechSupported.value = typeof window !== "undefined" && "speechSynthesis" in window;
-  setupSectionObserver();
-});
-
-onBeforeUnmount(() => {
-  stopInstructions();
-  sectionObserver?.disconnect();
-});
-
-function setupSectionObserver() {
-  const elements = sectionNavItems
-    .map((item) => document.getElementById(item.id))
-    .filter(Boolean);
-
-  if (!elements.length) return;
-
-  sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visibleEntries = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio);
-
-      if (visibleEntries.length) {
-        activeSection.value = visibleEntries[0].target.id;
-      }
-    },
-    {
-      root: null,
-      rootMargin: "-20% 0px -55% 0px",
-      threshold: [0.2, 0.45, 0.7]
-    }
-  );
-
-  elements.forEach((element) => sectionObserver.observe(element));
-}
-
-function speakInstructions() {
-  if (!speechSupported.value) return;
-
-  stopInstructions();
-
-  const utterance = new SpeechSynthesisUtterance(narrationText);
-  utterance.lang = "pt-BR";
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
-
-  utterance.onend = () => {
-    isSpeaking.value = false;
-    utteranceInUse = null;
-  };
-
-  utterance.onerror = () => {
-    isSpeaking.value = false;
-    utteranceInUse = null;
-  };
-
-  utteranceInUse = utterance;
-  window.speechSynthesis.speak(utteranceInUse);
-  isSpeaking.value = true;
-}
-
-function stopInstructions() {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  if (utteranceInUse) {
-    window.speechSynthesis.cancel();
-    utteranceInUse = null;
-  }
-  isSpeaking.value = false;
-}
-
-function trackPortalClick(portalName, section) {
-  trackAnalyticsEvent("portal_access_click", {
-    portal_name: portalName,
-    section,
-    page: "home"
+function choose(task) {
+  stopAudio();
+  selectedId.value = selectedId.value === task.id ? null : task.id;
+  if (selectedId.value) trackAnalyticsEvent("task_open", { task: task.id, page: "home" });
+  requestAnimationFrame(() => {
+    const el = [...document.querySelectorAll(`[data-panel="${task.id}"] h3`)].find((h) => h.offsetParent);
+    if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   });
 }
 
-function trackOmbudsmanClick(section) {
-  trackAnalyticsEvent("ombudsman_whatsapp_click", {
-    channel: "whatsapp",
-    section,
-    page: "home"
-  });
+function taskText(task) {
+  const body = task.steps ? task.steps.join(" ") : task.places.map((p) => `${p.name}: ${p.text}`).join(" ");
+  return `${task.title}. ${task.intro} ${body} ${task.tip || ""}`;
 }
 
-function handleSpeakInstructionsClick() {
-  trackAnalyticsEvent("audio_guide_action", {
-    action: "play",
-    page: "home"
-  });
-  speakInstructions();
+function toggleAudio(task) {
+  toggle(task.id, taskText(task));
 }
 
-function handleStopInstructionsClick() {
-  trackAnalyticsEvent("audio_guide_action", {
-    action: "stop",
-    page: "home"
-  });
-  stopInstructions();
+function ask() {
+  const text = question.value.trim();
+  window.dispatchEvent(new CustomEvent("guia:perguntar", { detail: { text } }));
+  question.value = "";
 }
 
-function trackHelpPageClick() {
-  trackAnalyticsEvent("navigation_click", {
-    destination: "ajuda-presencial",
-    page: "home",
-    section: "suporte"
-  });
-}
-
-function trackCareGuideClick() {
-  trackAnalyticsEvent("navigation_click", {
-    destination: "quando-procurar",
-    page: "home",
-    section: "quando-procurar"
-  });
+function trackAction(task) {
+  if (task.action.track) trackAnalyticsEvent("portal_access_click", { portal_name: task.action.track, section: "tarefa", page: "home" });
 }
 </script>
 
 <template>
-  <section
-    id="introducao"
-    class="banner-hero"
-    :style="{ backgroundImage: `linear-gradient(90deg, rgba(11, 33, 52, 0.78), rgba(11, 33, 52, 0.28)), url('${bannerSrc}')` }"
-    aria-labelledby="banner-titulo"
-  >
-    <div class="banner-content">
-      <p class="banner-kicker">Guia prático, intuitivo e sem complicação</p>
-      <h2 id="banner-titulo">Acesse seus encaminhamentos com clareza e segurança</h2>
-      <p>
-        Este guia foi pensado para facilitar o uso por usuários do SUS. Você encontra instruções simples e
-        botões diretos para abrir o portais oficiais de saúde do município.
-      </p>
-      <div class="banner-actions">
-        <a
-          class="action-button primary"
-          :href="healthPortalUrl2"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackPortalClick('gercon', 'banner')"
-        >
-          Acessar Gercon
+  <main id="conteudo" class="acolhe">
+    <div class="acolhe-layout">
+      <section class="acolhe-start" aria-labelledby="acolhe-titulo">
+        <img class="acolhe-photo acolhe-photo--mobile" :src="bannerSrc" alt="" />
+        <h2 id="acolhe-titulo">Olá! Do que você precisa hoje?</h2>
+        <p class="acolhe-lead">Este guia mostra, passo a passo, o caminho até os serviços de saúde de Pelotas. Vá no seu tempo.</p>
+        <a class="acolhe-emergency" href="tel:192">
+          <Phone :size="18" aria-hidden="true" />
+          <span>Emergência? <strong>Ligue 192</strong></span>
         </a>
-        <a
-          class="action-button secondary"
-          :href="healthPortalUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackPortalClick('portal-saude', 'banner')"
-        >
-          Acessar Portal da Saúde
-        </a>
-        <a
-          class="action-button whatsapp"
-          :href="ombudsmanWhatsAppUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Falar com a Ouvidoria do SUS Pelotas pelo WhatsApp"
-          @click="trackOmbudsmanClick('banner')"
-        >
-          <img class="button-icon" :src="whatsAppLogoSrc" alt="" aria-hidden="true" />
-          Ouvidoria SUS WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <div class="content-layout">
-    <aside class="topics-sidebar" aria-label="Tópicos desta página">
-      <p class="sidebar-title">Tópicos do guia</p>
-      <a
-        v-for="item in sectionNavItems"
-        :key="item.id"
-        :href="`#${item.id}`"
-        :class="{ active: activeSection === item.id }"
-      >
-        {{ item.label }}
-      </a>
-    </aside>
+        <ul class="acolhe-tasks" role="list">
+          <li v-for="task in tasks" :key="task.id">
+            <button type="button" class="acolhe-task" :aria-expanded="selectedId === task.id"
+              :aria-controls="`painel-${task.id}`" @click="choose(task)">
+              <span class="acolhe-task-icon" aria-hidden="true"><component :is="task.icon" :size="24" /></span>
+              <span class="acolhe-task-text">
+                <span class="acolhe-task-title">{{ task.title }}</span>
+                <span class="acolhe-task-hint">{{ task.hint }}</span>
+              </span>
+              <ChevronRight class="acolhe-task-chevron" :size="20" aria-hidden="true" />
+            </button>
 
-    <main id="conteudo" class="main-content">
-      <section id="audio" class="content-section audio-guide" aria-labelledby="audio-titulo">
-        <h2 id="audio-titulo">Ouvir instruções</h2>
-        <p>Se preferir, clique para ouvir os passos deste guia em voz alta.</p>
-
-        <div class="audio-buttons">
-          <button type="button" class="audio-play" @click="handleSpeakInstructionsClick" :disabled="!speechSupported">
-            Ouvir instruções
-          </button>
-          <button type="button" class="audio-stop" @click="handleStopInstructionsClick" :disabled="!isSpeaking">
-            Parar áudio
-          </button>
-        </div>
-
-        <p class="audio-status" role="status" aria-live="polite">
-          <span v-if="!speechSupported">Seu navegador não suporta narração automática.</span>
-          <span v-else-if="isSpeaking">Narração em andamento.</span>
-          <span v-else>Narração pronta para iniciar.</span>
-        </p>
-      </section>
-
-      <section id="inicio" class="content-section" aria-labelledby="inicio-facil">
-        <h2 id="inicio-facil">Antes de começar</h2>
-        <ul class="simple-list">
-          <li>Este guia nunca solicita documentos, senhas ou códigos de acesso. O acesso aos serviços acontece nos canais oficiais.</li>
-          <li>Use celular, tablet ou computador no seu tempo.</li>
-          <li>Se precisar, peça ajuda de familiar, cuidador ou equipe da UBS.</li>
+            <!-- No celular, o caminho abre logo abaixo da tarefa -->
+            <div v-if="selectedId === task.id" class="acolhe-panel acolhe-panel--inline" :data-panel="task.id">
+              <h3 tabindex="-1">{{ task.title }}</h3>
+              <p>{{ task.intro }}</p>
+              <ol v-if="task.steps" class="acolhe-steps">
+                <li v-for="step in task.steps" :key="step">{{ step }}</li>
+              </ol>
+              <ul v-else class="acolhe-places">
+                <li v-for="place in task.places" :key="place.name" :class="{ 'is-urgent': place.urgent }">
+                  <strong>{{ place.name }}</strong> {{ place.text }}
+                </li>
+              </ul>
+              <p v-if="task.tip" class="acolhe-tip">{{ task.tip }}</p>
+              <div class="acolhe-actions">
+                <RouterLink v-if="task.action.to" class="acolhe-primary" :to="task.action.to">{{ task.action.label }}</RouterLink>
+                <a v-else class="acolhe-primary" :href="task.action.href" target="_blank" rel="noopener noreferrer" @click="trackAction(task)">
+                  {{ task.action.label }} <ExternalLink :size="18" aria-hidden="true" /><span class="chatbot-sr">(abre o site oficial)</span>
+                </a>
+                <button v-if="speechSupported" type="button" class="acolhe-secondary" :aria-pressed="speakingId === task.id" @click="toggleAudio(task)">
+                  <Volume2 :size="18" aria-hidden="true" /> {{ speakingId === task.id ? "Parar" : "Ouvir" }}
+                </button>
+              </div>
+            </div>
+          </li>
         </ul>
-      </section>
 
-      <section id="video" class="content-section video-section" aria-labelledby="video-titulo">
-        <h2 id="video-titulo">Vídeo Explicativo</h2>
-        <p id="video-descricao">
-          O vídeo explica o objetivo deste site e mostra o caminho para acessar o portal de saúde.
+        <form class="acolhe-ask" @submit.prevent="ask">
+          <label for="acolhe-pergunta">Não encontrou? Escreva do seu jeito.</label>
+          <div class="acolhe-ask-row">
+            <input id="acolhe-pergunta" v-model="question" type="text" maxlength="500" autocomplete="off"
+              placeholder="Ex.: que horas abre o posto do Fragata?" />
+            <button type="submit" class="acolhe-primary">Perguntar</button>
+          </div>
+        </form>
+
+        <p class="acolhe-trust">
+          <ShieldCheck :size="20" aria-hidden="true" />
+          <span>Este guia não pede documentos nem senhas. Os botões levam sempre aos sites oficiais.</span>
         </p>
-        <video controls preload="metadata" aria-describedby="video-descricao">
-          <source :src="videoSrc" type="video/mp4" />
-          <track kind="captions" srclang="pt-BR" :src="captionsSrc" label="Português" default />
-          Seu navegador não conseguiu abrir o vídeo.
-        </video>
-        <p class="video-help">Se o vídeo não aparecer, use o resumo em tópicos desta página.</p>
       </section>
 
-      <section id="passos" class="content-section" aria-labelledby="passos-titulo">
-        <h2 id="passos-titulo">Passo a passo em tópicos</h2>
-        <div class="topics-grid">
-          <GuideTopic
-            v-for="topic in topics"
-            :key="topic.title"
-            :title="topic.title"
-            :description="topic.description"
-            :steps="topic.steps"
-            :hint="topic.hint"
-          />
-        </div>
-      </section>
-
-      <section id="acesso-rapido" class="content-section callout quick-access-section" aria-labelledby="acesso-destaque">
-        <h2 id="acesso-destaque">Acesso rápido ao portal</h2>
-        <p>Quando estiver pronto(a), use um dos botões abaixo para abrir o portal oficial da saúde.</p>
-        <div class="quick-actions">
-          <a
-            class="action-button primary"
-            :href="healthPortalUrl2"
-            target="_blank"
-            rel="noopener noreferrer"
-            @click="trackPortalClick('gercon', 'acesso-rapido')"
-          >
-            Acessar Gercon
-          </a>
-          <a
-            class="action-button secondary"
-            :href="healthPortalUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            @click="trackPortalClick('portal-saude', 'acesso-rapido')"
-          >
-            Acessar Portal da Saúde
-          </a>
-          <a
-            class="action-button whatsapp"
-            :href="ombudsmanWhatsAppUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Falar com a Ouvidoria do SUS Pelotas pelo WhatsApp"
-            @click="trackOmbudsmanClick('acesso-rapido')"
-          >
-            <img class="button-icon" :src="whatsAppLogoSrc" alt="" aria-hidden="true" />
-            Ouvidoria SUS WhatsApp
-          </a>
-        </div>
-      </section>
-
-      <div class="resource-grid">
-        <section id="quando-procurar" class="content-section support resource-section" aria-labelledby="quando-procurar-titulo">
-          <p class="resource-kicker">Orientação de atendimento</p>
-          <h2 id="quando-procurar-titulo">Não sabe onde buscar atendimento?</h2>
-          <p>
-            Entenda quando procurar uma UBS, uma UPA ou o Pronto Socorro. A página explica os tipos de
-            atendimento, exemplos de situações e quando acionar o SAMU 192.
-          </p>
-          <RouterLink class="support-link" to="/quando-procurar" @click="trackCareGuideClick">
-            Ver UBS, UPA ou Pronto Socorro
-          </RouterLink>
-        </section>
-
-        <section id="suporte" class="content-section support resource-section" aria-labelledby="ajuda-titulo">
-          <p class="resource-kicker">Unidades próximas</p>
-          <h2 id="ajuda-titulo">Precisa de ajuda presencial?</h2>
-          <p>
-            Consulte a lista completa de UBSs com endereço, telefone e horário de funcionamento. A página
-            abaixo usa os dados do documento oficial enviado.
-          </p>
-          <RouterLink class="support-link" to="/ajuda-presencial" @click="trackHelpPageClick">
-            Abrir Ajuda Presencial
-          </RouterLink>
-        </section>
-      </div>
-    </main>
-  </div>
+      <!-- No computador, a foto de Pelotas dá lugar ao caminho escolhido -->
+      <aside class="acolhe-side" aria-live="polite">
+        <img v-if="!selected" class="acolhe-photo" :src="bannerSrc" alt="Prédio histórico no centro de Pelotas" />
+        <template v-for="task in tasks" :key="task.id">
+          <div v-if="selected && selected.id === task.id" :id="`painel-${task.id}`" class="acolhe-panel" :data-panel="task.id">
+            <span class="acolhe-panel-icon" aria-hidden="true"><component :is="task.icon" :size="28" /></span>
+            <h3 tabindex="-1">{{ task.title }}</h3>
+            <p>{{ task.intro }}</p>
+            <ol v-if="task.steps" class="acolhe-steps">
+              <li v-for="step in task.steps" :key="step">{{ step }}</li>
+            </ol>
+            <ul v-else class="acolhe-places">
+              <li v-for="place in task.places" :key="place.name" :class="{ 'is-urgent': place.urgent }">
+                <strong>{{ place.name }}</strong> {{ place.text }}
+              </li>
+            </ul>
+            <p v-if="task.tip" class="acolhe-tip">{{ task.tip }}</p>
+            <div class="acolhe-actions">
+              <RouterLink v-if="task.action.to" class="acolhe-primary" :to="task.action.to">{{ task.action.label }}</RouterLink>
+              <a v-else class="acolhe-primary" :href="task.action.href" target="_blank" rel="noopener noreferrer" @click="trackAction(task)">
+                {{ task.action.label }} <ExternalLink :size="18" aria-hidden="true" /><span class="chatbot-sr">(abre o site oficial)</span>
+              </a>
+              <button v-if="speechSupported" type="button" class="acolhe-secondary" :aria-pressed="speakingId === task.id" @click="toggleAudio(task)">
+                <Volume2 :size="18" aria-hidden="true" /> {{ speakingId === task.id ? "Parar" : "Ouvir" }}
+              </button>
+            </div>
+            <details v-if="task.video" class="acolhe-video">
+              <summary><PlayCircle :size="20" aria-hidden="true" /> Ver como fazer (vídeo de 36 segundos)</summary>
+              <video controls preload="none">
+                <source :src="videoSrc" type="video/mp4" />
+                <track kind="captions" srclang="pt-BR" :src="captionsSrc" label="Português" default />
+              </video>
+            </details>
+          </div>
+        </template>
+      </aside>
+    </div>
+  </main>
 </template>
+
+<style>
+
+.acolhe-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; }
+
+.acolhe-start h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--ac-ink); letter-spacing: -0.01em; }
+.acolhe-lead { margin-top: 0.75rem; font-size: 1.1em; line-height: 1.6; color: var(--ac-muted); max-width: 34ch; }
+
+.acolhe-emergency {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem;
+  min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px;
+  background: var(--ac-urgent-soft); color: var(--ac-urgent); text-decoration: none;
+  transition: background-color var(--ac-dur) ease;
+}
+.acolhe-emergency:hover { background: var(--ac-urgent-hover); }
+
+/* Tarefas: uma coluna, como uma lista de caminhos */
+.acolhe-tasks { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.acolhe-task {
+  width: 100%; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem;
+  border: 1px solid var(--ac-line); border-radius: var(--ac-radius); background: var(--ac-paper);
+  color: var(--ac-ink); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--ac-dur) ease, border-color var(--ac-dur) ease;
+}
+.acolhe-task:hover { background: var(--ac-ochre-soft); border-color: var(--ac-ochre-line); }
+.acolhe-task[aria-expanded="true"] { background: var(--ac-ochre-soft); border-color: var(--ac-ochre); box-shadow: inset 4px 0 0 var(--ac-ochre); }
+.acolhe-task-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--ac-green-soft); color: var(--ac-green); }
+.acolhe-task-text { flex: 1; display: flex; flex-direction: column; gap: 0.15rem; }
+.acolhe-task-title { font-family: "Manrope", sans-serif; font-weight: 700; font-size: 1.05em; }
+.acolhe-task-hint { color: var(--ac-muted); font-size: 0.92em; }
+.acolhe-task-chevron { flex: none; color: var(--ac-muted); transition: transform var(--ac-dur) ease; }
+.acolhe-task[aria-expanded="true"] .acolhe-task-chevron { transform: rotate(90deg); color: var(--ac-ochre); }
+
+/* Caminho escolhido */
+.acolhe-side { position: sticky; top: 1.5rem; }
+.acolhe-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% center; border-radius: 28px; }
+.acolhe-photo--mobile { display: none; }
+.acolhe-panel {
+  padding: 2rem; border-radius: 28px; background: var(--ac-paper); border: 1px solid var(--ac-line);
+  animation: acolhe-in var(--ac-dur) ease-out;
+}
+.acolhe-panel-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--ac-green-soft); color: var(--ac-green); margin-bottom: 1rem; }
+.acolhe-panel h3 { font-size: 1.5em; color: var(--ac-ink); outline: none; }
+.acolhe-panel > p { margin-top: 0.5rem; color: var(--ac-muted); line-height: 1.6; }
+.acolhe-steps { counter-reset: passo; list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.acolhe-steps li { counter-increment: passo; display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; align-items: start; line-height: 1.55; }
+.acolhe-steps li::before {
+  content: counter(passo); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--ac-green); color: var(--ac-on-color); font-weight: 700; font-size: 0.9em;
+}
+.acolhe-places { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.acolhe-places li { padding: 0.75rem 1rem; border-radius: 12px; background: var(--ac-green-soft); line-height: 1.5; }
+.acolhe-places li strong { display: block; }
+.acolhe-places li.is-urgent { background: var(--ac-urgent-soft); color: var(--ac-urgent); }
+.acolhe-tip { margin-top: 1.25rem; padding: 0.75rem 1rem; border-radius: 12px; background: var(--ac-ochre-soft); line-height: 1.5; }
+.acolhe-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.acolhe-video { margin-top: 1.25rem; }
+.acolhe-video summary { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--ac-blue); cursor: pointer; }
+.acolhe-video video { width: 100%; margin-top: 0.5rem; border-radius: 14px; }
+
+/* Pergunta livre: abre o chat já com a pergunta */
+.acolhe-ask { margin-top: 2rem; }
+.acolhe-ask label { font-family: "Manrope", sans-serif; font-weight: 700; }
+.acolhe-ask-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.acolhe-ask input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 1rem; border: 1px solid var(--ac-field); border-radius: 12px;
+  font: inherit; color: var(--ac-ink); background: var(--ac-paper);
+}
+.acolhe-ask input:focus { outline: none; border-color: var(--ac-blue); box-shadow: inset 0 0 0 1px var(--ac-blue); }
+.acolhe-trust { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 2rem; color: var(--ac-muted); font-size: 0.92em; line-height: 1.5; }
+.acolhe-trust svg { flex: none; color: var(--ac-green); margin-top: 0.1rem; }
+
+
+.acolhe-panel--inline { display: none; }
+
+@media (max-width: 900px) {
+  .acolhe-layout { grid-template-columns: 1fr; gap: 0; }
+  .acolhe-side { display: none; }
+  .acolhe-panel--inline { display: block; margin-top: 0.5rem; padding: 1.25rem; border-radius: 20px; }
+  .acolhe-photo--mobile { display: block; width: 100%; height: 140px; aspect-ratio: auto; border-radius: 20px; margin-bottom: 1.25rem; object-position: 60% 35%; }
+  .acolhe-ask-row { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acolhe-panel { animation: none; }
+  .acolhe-task-chevron { transition: none; }
+}
+
+</style>

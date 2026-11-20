@@ -13,7 +13,7 @@ const currentYear = new Date().getFullYear();
       </div>
       <div>
         <p class="footer-title">Acesso oficial</p>
-        <a :href="portalUrl" target="_blank" rel="noopener noreferrer">{{ portalUrl }}</a>
+        <a :href="portalUrl" target="_blank" rel="noopener noreferrer">Saúde · Prefeitura de Pelotas</a>
       </div>
       <div>
         <p class="footer-title">Observação</p>

@@ -30,7 +30,7 @@ defineEmits(["increase-text", "decrease-text", "toggle-contrast"]);
         @click="$emit('toggle-contrast')"
         :aria-pressed="highContrast"
       >
-        {{ highContrast ? "Desativar alto contraste" : "Ativar alto contraste" }}
+        Alto contraste
       </button>
     </div>
   </section>
