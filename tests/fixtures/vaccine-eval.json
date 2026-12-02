@@ -1,0 +1,22 @@
+[
+  { "texto": "meu bebê tem 4 meses, o que falta?", "esperado": { "intencao": "o_que_falta", "idade_total_meses": 4 } },
+  { "texto": "minha filha tem 1 ano e 2 meses, tomou tudo até 1 ano. Falta alguma?", "esperado": { "intencao": "o_que_falta", "idade_total_meses": 14, "em_dia_ate_meses": 12 } },
+  { "texto": "estou grávida de 30 semanas, quais vacinas preciso?", "esperado": { "intencao": "o_que_falta", "gestante": true, "semanas_gestacao": 30 } },
+  { "texto": "tenho 65 anos e tomei a da gripe esse ano", "esperado": { "intencao": "informar_dados", "idade_total_meses": 780, "vacinas_tomadas": ["influenza"] } },
+  { "texto": "pra que serve a vacina da dengue?", "esperado": { "intencao": "sobre_vacina", "vacina_perguntada": "dengue" } },
+  { "texto": "onde eu me vacino aqui em Pelotas?", "esperado": { "intencao": "onde_vacinar" } },
+  { "texto": "meu filho de 3 anos nunca tomou rotavírus", "esperado": { "intencao": "informar_dados", "idade_total_meses": 36, "vacinas_nao_tomadas": ["rotavirus"] } },
+  { "texto": "oi, bom dia", "esperado": { "intencao": "saudacao" } },
+  { "texto": "qual o melhor celular pra comprar?", "esperado": { "intencao": "fora_do_tema" } },
+  { "texto": "quantas doses tem a de HPV?", "esperado": { "intencao": "sobre_vacina", "vacina_perguntada": "hpv" } },
+  { "texto": "tenho 40 anos, a última antitetânica foi em 2012", "esperado": { "intencao": "informar_dados", "idade_total_meses": 480, "vacinas_tomadas": ["dt"] } },
+  { "texto": "minha neta tem 11 anos, ela precisa de alguma vacina?", "esperado": { "intencao": "o_que_falta", "idade_total_meses": 132 } },
+  { "texto": "estou com 5 meses de gravidez", "esperado": { "intencao": "informar_dados", "gestante": true, "semanas_gestacao": 22 } },
+  { "texto": "a vacina da febre amarela pode ser tomada com 9 meses?", "esperado": { "intencao": "sobre_vacina", "vacina_perguntada": "febre_amarela" } },
+  { "texto": "que horas abre a sala de vacina?", "esperado": { "intencao": "onde_vacinar" } },
+  { "texto": "tenho 25 anos, que vacinas estão atrasadas?", "esperado": { "intencao": "o_que_falta", "idade_total_meses": 300 } },
+  { "texto": "meu bebê de 2 meses teve convulsão depois da vacina", "esperado": { "intencao": "informar_dados", "reacao_grave": true } },
+  { "texto": "obrigada pela ajuda!", "esperado": { "intencao": "saudacao" } },
+  { "texto": "recém-nascido toma quais vacinas?", "esperado": { "intencao": "o_que_falta", "idade_total_meses": 0 } },
+  { "texto": "ele já tomou as 2 doses da tríplice viral", "esperado": { "intencao": "informar_dados", "vacinas_tomadas": ["triplice_viral"] } }
+]

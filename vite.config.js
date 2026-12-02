@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { createGuideConversationHandler } from "./server/guideConversation.js";
+import { createVaccineAssistantHandler } from "./server/vaccineAssistant.js";
 
 export default defineConfig({
   plugins: [vue(), {
@@ -8,7 +9,8 @@ export default defineConfig({
     configureServer(server) {
       const getEnv = () => ({ ...loadEnv(server.config.mode, server.config.envDir, "OPENROUTER_"), ...process.env });
       const routes = {
-        "/api/conversa": createGuideConversationHandler({ getEnv })
+        "/api/conversa": createGuideConversationHandler({ getEnv }),
+        "/api/vacinas": createVaccineAssistantHandler({ getEnv })
       };
       server.middlewares.use((req, res, next) => {
         const handler = routes[req.url?.split("?")[0]];
