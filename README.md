@@ -64,6 +64,48 @@ Os modelos gratuitos mudam com frequência. Dois comandos ajudam:
 
 O histórico da escolha de modelos está em [docs/openrouter-model-audit.md](docs/openrouter-model-audit.md).
 
+## Orientador de vacinas (`/vacinas`, `/api/vacinas`)
+
+A pessoa conta a idade (ou a gestação) e o que já tomou, e o orientador mostra o
+que falta pelo Calendário Nacional de Vacinação 2026. A base fica em
+`src/data/vaccineCalendar.js`, com a fonte de cada trecho no site do Ministério
+da Saúde.
+
+Cada mensagem passa por quatro etapas (`server/vaccineAssistant.js`):
+
+1. **Classificação em JSON** (`server/vaccineClassifier.js`): a IA devolve
+   intenção, idade, gestação, vacinas tomadas e não tomadas. O JSON é validado
+   com Zod; se vier inválido, o erro volta para a IA corrigir (até 2 vezes).
+   Se ainda falhar, entra um classificador local por palavras-chave.
+2. **Memória**: o que a pessoa contou vira um perfil, que o navegador guarda
+   durante a visita e reenvia a cada mensagem (validado no servidor). Falar de
+   outra pessoa ("e minha mãe de 70?") zera o perfil.
+3. **Cálculo** (`server/vaccinePlanner.js`): o que está pendente, a conferir ou
+   próximo é calculado por código a partir da base, nunca pela IA.
+4. **Resposta sem inventar**: a IA recebe só o plano calculado e os trechos da
+   base que interessam, e indica no fim quais trechos usou. Se a resposta citar
+   uma vacina que não estava no contexto, link ou pedido de dados, ela é trocada
+   pelo texto montado direto do cálculo.
+
+**Controle de tokens:** só os trechos relevantes vão no prompt (a tela mostra
+quantos tokens foram enviados contra a base inteira); o histórico entra até
+cerca de 900 tokens; a classificação tem limite de 300 tokens e a resposta de
+450; perguntas que não precisam de IA (saudação, falta a idade, reação forte)
+têm resposta fixa. O uso informado pelo OpenRouter aparece na tela, com limite
+de 20 mil tokens por conversa no navegador e 40 mil por hora por IP no servidor.
+Se o modelo principal falhar, tenta os de `OPENROUTER_FALLBACK_MODELS` e por
+último `openrouter/free`. Sem chave, tudo funciona no modo sem IA.
+
+Para medir a classificação com 20 frases de teste
+(`tests/fixtures/vaccine-eval.json`):
+
+```bash
+npm run eval:vacinas
+```
+
+Sem chave, mede só o classificador local; com `OPENROUTER_API_KEY` no
+`.env.local`, mede também o modelo e mostra os tokens gastos.
+
 ## Mapa das UBSs
 
 O mapa (Leaflet com mapa do OpenStreetMap) só carrega quando a pessoa pede.

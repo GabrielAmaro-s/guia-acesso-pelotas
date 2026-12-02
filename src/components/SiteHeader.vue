@@ -19,6 +19,7 @@ const logoSrc = "/images/logo-site.png";
       <RouterLink to="/">Início</RouterLink>
       <RouterLink to="/quando-procurar">Quando procurar</RouterLink>
       <RouterLink to="/ajuda-presencial">Ajuda presencial</RouterLink>
+      <RouterLink to="/vacinas">Vacinas</RouterLink>
     </nav>
   </header>
 </template>
