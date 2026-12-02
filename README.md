@@ -1,6 +1,44 @@
-﻿# guia-acesso-pelotas
+# guia-acesso-pelotas
 
 Plataforma para facilitar o acesso dos usuarios do SUS aos servicos de saude em Pelotas.
+No ar em [saudedigitalpelotas.com.br](https://www.saudedigitalpelotas.com.br).
+
+## Como rodar o projeto
+
+Precisa do **Node.js 22 ou superior** (`node -v` para conferir).
+
+```bash
+# 1. Baixe o projeto e instale as dependências
+git clone https://github.com/GabrielAmaro-s/guia-acesso-pelotas.git
+cd guia-acesso-pelotas
+npm install
+
+# 2. Crie o arquivo de variáveis a partir do exemplo
+cp .env.example .env.local
+#    (no Windows: copy .env.example .env.local)
+
+# 3. Abra o .env.local e cole sua chave do OpenRouter em OPENROUTER_API_KEY
+#    Chave grátis em https://openrouter.ai/keys
+
+# 4. Rode
+npm run dev
+```
+
+Abra o endereço que aparecer no terminal (normalmente http://localhost:5173).
+O `npm run dev` sobe o site e as APIs (`/api/conversa` e `/api/vacinas`) juntos.
+
+Sem a chave o site também funciona: os chats respondem no modo sem IA, montando
+a resposta direto da base do guia.
+
+Outros comandos:
+
+| Comando | O que faz |
+| --- | --- |
+| `npm test` | Roda os testes automatizados |
+| `npm run build` | Gera a versão de produção em `dist/` |
+| `npm run find:model` | Lista modelos gratuitos do OpenRouter que funcionam hoje |
+| `npm run diagnose:chat` | Testa a chave e o modelo configurados |
+| `npm run eval:vacinas` | Mede a classificação do orientador de vacinas com 20 frases de teste |
 
 ## Páginas
 
@@ -12,6 +50,8 @@ Plataforma para facilitar o acesso dos usuarios do SUS aos servicos de saude em 
   indicação de "dentro do horário agora", e mapa com o território de cada UBS.
 - **Quando procurar (`/quando-procurar`)**: UBS, UPA ou Pronto Socorro, com o
   aviso de emergência (192) no topo.
+- **Vacinas (`/vacinas`)**: orientador de vacinas com IA, que mostra o que falta
+  pelo Calendário Nacional de Vacinação (detalhes mais abaixo).
 
 Todo o texto de orientação (serviços, contatos, caminhos, UBS/UPA/PS) vem de
 `src/data/guideContent.js`. As páginas e a base de conhecimento do chat leem
